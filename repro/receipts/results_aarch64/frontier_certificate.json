@@ -1,0 +1,727 @@
+{
+ "verdict": "PASS",
+ "complete": true,
+ "failed": [],
+ "isa": "aarch64",
+ "python": "3.12.3",
+ "priority": "see the paper for related work",
+ "core": {
+  "own": {
+   "faces_112": {
+    "F": 112,
+    "E": 330,
+    "V": 220,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "9368345060502133/500000000000000",
+    "um_1L": "18.736690",
+    "um_1L_census": "18.736690",
+    "planes_sha256": "c7cb5c565b42f76f72308227262ba5e3aa7be3ed9a1ca14a1603bfcc71a9d267",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F91 E179-130",
+    "nearest_change": {
+     "cell": "E179-130",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 25,
+     "offset": "-1/2000",
+     "census": [
+      2,
+      2,
+      2
+     ]
+    }
+   },
+   "faces_113": {
+    "F": 113,
+    "E": 333,
+    "V": 222,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "7448941095559749/200000000000000",
+    "um_1L": "37.244705",
+    "um_1L_census": "37.244705",
+    "planes_sha256": "fd9382a92bbaad1df756d3ad16089f3b6afc5db52871246e3a26f76d4c3a3897",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F103 E101-132",
+    "nearest_change": {
+     "cell": "E101-132",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 20,
+     "offset": "+1/2000",
+     "census": [
+      2,
+      3,
+      3
+     ]
+    }
+   },
+   "faces_114": {
+    "F": 114,
+    "E": 336,
+    "V": 224,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "3422973521622623/62500000000000",
+    "um_1L": "54.767576",
+    "um_1L_census": "54.767576",
+    "planes_sha256": "1a03a50b2197520259219225dd90244b1dc21efb6dfec114682c2be565afbf56",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F88 E208-217",
+    "nearest_change": {
+     "cell": "E208-217",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      2,
+      2
+     ]
+    },
+    "moved_plane": {
+     "plane": 79,
+     "offset": "+1/2000",
+     "census": [
+      2,
+      2,
+      2
+     ]
+    }
+   },
+   "faces_115": {
+    "F": 115,
+    "E": 339,
+    "V": 226,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "71630811683794741/1000000000000000",
+    "um_1L": "71.630811",
+    "um_1L_census": "71.630811",
+    "planes_sha256": "9b3eb326764c7eb5ed3b72f5bd4fb08ab1d19a5b7e846981f849265920922165",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F101 E136-102",
+    "nearest_change": {
+     "cell": "E136-102",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 19,
+     "offset": "+1/2000",
+     "census": [
+      2,
+      3,
+      3
+     ]
+    }
+   },
+   "faces_116": {
+    "F": 116,
+    "E": 342,
+    "V": 228,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "44047705662498177/500000000000000",
+    "um_1L": "88.095411",
+    "um_1L_census": "88.095411",
+    "planes_sha256": "82c921849c950be54ad9e5fcad50d7486fb49b63115ac991c685f25456698256",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F95 E216-129",
+    "nearest_change": {
+     "cell": "E216-129",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 21,
+     "offset": "-1/2000",
+     "census": [
+      2,
+      2,
+      2
+     ]
+    }
+   },
+   "faces_117": {
+    "F": 117,
+    "E": 345,
+    "V": 230,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "104460626849503843/1000000000000000",
+    "um_1L": "104.460626",
+    "um_1L_census": "104.460626",
+    "planes_sha256": "b29a30dba8c352f37bd8385d97961a8d3b2e1785b240bc01191ff0ff14ba5d86",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F111 E102-212",
+    "nearest_change": {
+     "cell": "E102-212",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 19,
+     "offset": "+1/2000",
+     "census": [
+      2,
+      3,
+      3
+     ]
+    }
+   },
+   "faces_118": {
+    "F": 118,
+    "E": 348,
+    "V": 232,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "933701804898039/7812500000000",
+    "um_1L": "119.513831",
+    "um_1L_census": "119.513831",
+    "planes_sha256": "12673e13bd89a1a564acc74b6581aa847938b4e3304f4751f2c344eb66668663",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F112 E216-229",
+    "nearest_change": {
+     "cell": "E216-229",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 86,
+     "offset": "-1/2000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    }
+   },
+   "faces_120": {
+    "F": 120,
+    "E": 354,
+    "V": 236,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "75007910006261727/500000000000000",
+    "um_1L": "150.015820",
+    "um_1L_census": "150.015820",
+    "planes_sha256": "74467d5506a8693f88235fd056bdf145773dbf1d75fc7ca667ef93d0423d8300",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F113 E167-141",
+    "nearest_change": {
+     "cell": "E167-141",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 25,
+     "offset": "-1/2000",
+     "census": [
+      2,
+      2,
+      2
+     ]
+    }
+   },
+   "faces_125": {
+    "F": 125,
+    "E": 369,
+    "V": 246,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "55565775494160131/250000000000000",
+    "um_1L": "222.263101",
+    "um_1L_census": "222.263101",
+    "planes_sha256": "b5f29e9dae5a7831d51a09005fbd8c9bfc3606b4818a19ae239ff84e7780ba50",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F113 E175-121",
+    "nearest_change": {
+     "cell": "E175-121",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 24,
+     "offset": "-1/2000",
+     "census": [
+      2,
+      2,
+      2
+     ]
+    }
+   },
+   "faces_130": {
+    "F": 130,
+    "E": 384,
+    "V": 256,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "28737662608072697/100000000000000",
+    "um_1L": "287.376626",
+    "um_1L_census": "287.376626",
+    "planes_sha256": "79f66622a131871ee7240c7cb6c323f84d5c75d60e510c270efced08661eaa83",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F117 E236-235",
+    "nearest_change": {
+     "cell": "E236-235",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      2,
+      2,
+      2
+     ]
+    },
+    "moved_plane": {
+     "plane": 86,
+     "offset": "+1/2000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    }
+   },
+   "faces_140": {
+    "F": 140,
+    "E": 414,
+    "V": 276,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "4092301927338709/10000000000000",
+    "um_1L": "409.230192",
+    "um_1L_census": "409.230192",
+    "planes_sha256": "fce9c22e655d6b0756d1c54b9eb22150c31960ca1eb776f6c4d5cd8574b6941a",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F106 E271-196",
+    "nearest_change": {
+     "cell": "E271-196",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      4,
+      3,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 106,
+     "offset": "+1/2000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    }
+   },
+   "faces_150": {
+    "F": 150,
+    "E": 444,
+    "V": 296,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "253255791986173351/500000000000000",
+    "um_1L": "506.511583",
+    "um_1L_census": "506.511583",
+    "planes_sha256": "3f0fb323e53edfd88d8deac5ac9366d1ec84d9fa66f474af98986e7ca0a7bced",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F138 E293-285",
+    "nearest_change": {
+     "cell": "E293-285",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      4,
+      4,
+      2
+     ]
+    },
+    "moved_plane": {
+     "plane": 122,
+     "offset": "+1/2000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    }
+   },
+   "faces_175": {
+    "F": 175,
+    "E": 519,
+    "V": 346,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "714485863935450301/1000000000000000",
+    "um_1L": "714.485863",
+    "um_1L_census": "714.485863",
+    "planes_sha256": "d2d32aeaf461c6e4e8a04f61e0c35fa67f93d8b4705179615f5232b6eb8064ad",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F143 E242-129",
+    "nearest_change": {
+     "cell": "E242-129",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      4,
+      3,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 143,
+     "offset": "+1/2000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    }
+   },
+   "faces_200": {
+    "F": 200,
+    "E": 594,
+    "V": 396,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "883994529971289613/1000000000000000",
+    "um_1L": "883.994529",
+    "um_1L_census": "883.994529",
+    "planes_sha256": "ca20c444a2b388b0f5510cb2f65407675c54af717a48dd7397ca0fb9b73eb591",
+    "centre_at_0_999": [
+     1,
+     0,
+     1
+    ],
+    "centre_on_the_limit": "zero/unresolved slack at F114 E234-196",
+    "nearest_change": {
+     "cell": "E234-196",
+     "rank": 0,
+     "distance_over_radius": "1.0000",
+     "census": [
+      4,
+      3,
+      1
+     ]
+    },
+    "moved_plane": {
+     "plane": 114,
+     "offset": "-1/2000",
+     "census": [
+      2,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "public": {
+   "batmanvane_123_pr_221417": {
+    "F": 123,
+    "E": 363,
+    "V": 242,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "710865039399/6250000000000",
+    "um_1L": "0.113738",
+    "um_1L_census": "0.113738",
+    "planes_sha256": "b66581632280cb835fcd0971a3e1ea12dfef5b154cb2137fe0acdb559ebf31dc"
+   },
+   "cornels_lab_112_pr_332227": {
+    "F": 112,
+    "E": 330,
+    "V": 220,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "2763536899488453/1000000000000000",
+    "um_1L": "2.763536",
+    "um_1L_census": "2.763536",
+    "planes_sha256": "4072bbd073872f175bfbe4fa2de727b49871e4b3543c481804a8d5a195a3601f"
+   },
+   "dr_jo_112_zenodo_25149617": {
+    "F": 112,
+    "E": 330,
+    "V": 220,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "3500481778461767/1000000000000000",
+    "um_1L": "3.500481",
+    "um_1L_census": "3.500481",
+    "planes_sha256": "9cf03e5f79f2f6717c1422ecde8c8a8d9da5e27591810d3b8ca196ad159698ce"
+   },
+   "dr_jo_114_zenodo_25061767": {
+    "F": 114,
+    "E": 336,
+    "V": 224,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "176787081133/2000000000000",
+    "um_1L": "0.088393",
+    "um_1L_census": "0.088393",
+    "planes_sha256": "169935e81cb7906537e3eadb6cc95c8ad6ec1f0410eb56d7cde3c7a8217f51a1"
+   },
+   "futurum_dev_116_pr_224987": {
+    "F": 116,
+    "E": 342,
+    "V": 228,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "60947742600789/500000000000000",
+    "um_1L": "0.121895",
+    "um_1L_census": "0.121895",
+    "planes_sha256": "4af4a09287b5780687c266f6e7e49ee488e3dc50af34c2fa57c9d5c7fb291683"
+   },
+   "futurum_dev_124_pr_222345": {
+    "F": 124,
+    "E": 366,
+    "V": 244,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "153936688937713/1000000000000000",
+    "um_1L": "0.153936",
+    "um_1L_census": "0.153936",
+    "planes_sha256": "298b2ac0fdf9ccbba8e7bff7365f1031f275b2c25c2bd3783fd068fc0a0b2bc5"
+   },
+   "granaria_113_pr_247861": {
+    "F": 113,
+    "E": 333,
+    "V": 222,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "641066062869/15625000000000",
+    "um_1L": "0.041028",
+    "um_1L_census": "0.041028",
+    "planes_sha256": "7b4d107c69295c26cc4225f6060413dea06996eb62bad6be264130f129659692"
+   },
+   "mikkolaaks0_112_pr_286371": {
+    "F": 112,
+    "E": 330,
+    "V": 220,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "695477254841829/250000000000000",
+    "um_1L": "2.781909",
+    "um_1L_census": "2.781909",
+    "planes_sha256": "9688a882a467f95a73e581ad96fab1367967f112ed142f27d3326275864c880d"
+   },
+   "mmwth_113_pr_258111": {
+    "F": 113,
+    "E": 333,
+    "V": 222,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "577716766628059/1000000000000000",
+    "um_1L": "0.577716",
+    "um_1L_census": "0.577716",
+    "planes_sha256": "d0fada3bc67e493054add3121be7f5da74913e0b97cbd96f50975ef55223cc03"
+   },
+   "qadmium_111_pr_333779": {
+    "F": 111,
+    "E": 327,
+    "V": 218,
+    "census": [
+     1,
+     0,
+     1
+    ],
+    "um_1L_floor": "976766771419221/1000000000000000",
+    "um_1L": "0.976766",
+    "um_1L_census": "0.976766",
+    "planes_sha256": "e4a1f03ce48543047b0a66ee3198af1d08252f25a3c3e9941301047c8d10f7fc"
+   }
+  },
+  "controls": {
+   "cube": [
+    6,
+    12,
+    8
+   ],
+   "four_planes_in_a_corner": "non-simple contact",
+   "redundant_plane": "redundant plane",
+   "duplicate_plane": "duplicate plane",
+   "unbounded": "unbounded",
+   "split_facet_faces_112": "duplicate plane",
+   "split_facet_faces_113": "duplicate plane",
+   "split_facet_faces_114": "duplicate plane",
+   "split_facet_faces_115": "duplicate plane",
+   "split_facet_faces_116": "duplicate plane",
+   "split_facet_faces_117": "duplicate plane",
+   "split_facet_faces_118": "duplicate plane",
+   "split_facet_faces_120": "duplicate plane",
+   "split_facet_faces_125": "duplicate plane",
+   "split_facet_faces_130": "duplicate plane",
+   "split_facet_faces_140": "duplicate plane",
+   "split_facet_faces_150": "duplicate plane",
+   "split_facet_faces_175": "duplicate plane",
+   "split_facet_faces_200": "duplicate plane"
+  }
+ },
+ "canonical_digest": "417bd795cee09ca694e20443c475a156827f4a1fa9aa6e50c7e305ba294eb221",
+ "wall_s": 237.68
+}

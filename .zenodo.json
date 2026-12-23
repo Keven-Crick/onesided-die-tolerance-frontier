@@ -1,0 +1,26 @@
+{
+  "title": "The One-Sided Die Tolerance Frontier: Fourteen Exactly Certified Homogeneous Convex Polyhedra with 112 to 200 Faces, One Stable Face and One Unstable Corner",
+  "description": "Version 1.0.0. Paper (14 pages), exact plane tables, meshes, verification programs, Lean 4 sources and an interactive viewer for homogeneous convex polyhedra that always come to rest on the same face. Each of the fourteen solids, with 112 to 200 faces, has exactly one stable face, one unstable corner and no saddle edge, certified with integers and fractions only and reproduced with identical digests on x86_64 and aarch64. For each solid the property also holds for every centre of mass within a certified distance of the centroid. At a volume of one litre this centre tolerance rises from 18.737 micrometres at 112 faces, 5.35 times the largest value measured among public solids with 112 faces, to 883.995 micrometres at 200 faces. Ten public solids with 111 to 124 faces were measured with the same program. A further solid with 111 faces ties the smallest public face count and does not improve it; its equilibria are checked by the Lean 4.37.0 kernel (108 theorems, core library only). Limits: the tolerance concerns a displaced centre of mass at fixed shape and is not a machining tolerance. By a linear estimate, which is not certified, simultaneous errors of 0.4 micrometres (112 faces) to 11 micrometres (175 and 200 faces) in the positions of the faces can destroy the property, so face accuracy limits a physical part. The formula 1984 (1 - 110.91/F) micrometres for the centre tolerance is an empirical fit. The solids are the best found, not proven optimal, and contain parts descended from the published 112-face solid by Dr.Jo (doi:10.5281/zenodo.25149617). Two public solids with corners of more than three faces were not measured. The results concern mono-monostatic polyhedra, not the less restrictive monostable ones.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "mono-monostatic polyhedron",
+    "monostatic body",
+    "static equilibrium",
+    "convex polyhedra",
+    "one-sided die",
+    "exact rational arithmetic",
+    "centre-of-mass tolerance",
+    "computer-assisted proof",
+    "Lean 4"
+  ]
+}

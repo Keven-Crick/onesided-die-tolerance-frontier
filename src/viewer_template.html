@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-sided dice with 112 to 200 faces</title>
+<style>
+:root{color-scheme:dark;--bg:#151515;--panel:#1d1d1c;--line:#3a3a38;--ink:#ebebe8;--dim:#8f8f8a;--rest:#cfa465;--top:#8fb4cf;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{display:grid;grid-template-columns:minmax(0,1fr) 400px}
+#stage{position:relative;height:100vh;height:100dvh;overflow:hidden}
+canvas{display:block}
+#gl,#over{position:absolute;inset:0;width:100%;height:100%}
+#over{touch-action:none;cursor:grab}
+#over:active{cursor:grabbing}
+#bar{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#say{position:absolute;left:20px;top:16px;right:20px;margin:0;color:var(--dim);font-size:14px;pointer-events:none}
+aside{background:var(--panel);height:100vh;height:100dvh;overflow:auto;padding:24px 24px 32px}
+h1{font:400 25px/1.2 var(--serif);margin:0 0 8px}
+h2{font:400 21px/1.25 var(--serif);margin:26px 0 6px}
+p{margin:0 0 12px}
+.dim{color:var(--dim);font-size:13.5px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--dim);border-radius:3px;padding:6px 11px;min-height:36px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pick button{font-family:var(--mono);min-width:48px;padding:6px 8px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+dl{margin:0}
+dt{color:var(--dim);font-size:13px;margin-top:11px}
+dd{margin:0;font:15px/1.5 var(--mono);overflow-wrap:anywhere}
+dd small{display:block;font:13px/1.45 system-ui,sans-serif;color:var(--dim)}
+#key{margin:0;padding:0;list-style:none}
+#key li{display:flex;align-items:center;gap:10px;font-size:14px;margin:5px 0}
+#key i{flex:none;width:14px;height:14px;border-radius:2px}
+#chart{width:100%;height:auto;touch-action:manipulation}
+#chart text{font:11px system-ui,sans-serif;fill:var(--dim)}
+#chart .hit{cursor:pointer}
+@media (max-width:860px){
+ body{display:block}
+ #stage{height:62vh;height:62dvh}
+ aside{height:auto;padding:20px 18px 32px}
+ #bar{left:12px;right:12px;bottom:10px;gap:6px}
+ #say{left:14px;top:10px;right:14px;font-size:13px}
+ button{min-height:42px}
+}
+</style>
+</head>
+<body>
+<main id="stage">
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="over" tabindex="0" role="img" aria-label="Rotatable 3D view of the selected solid. Drag to turn, scroll or pinch to zoom, arrow keys turn, plus and minus zoom."></canvas>
+<p id="say" aria-live="polite"></p>
+<div id="bar">
+<button id="roll" type="button">Set down at random</button>
+<button id="below" type="button">Show resting face</button>
+<button id="corner" type="button">Show balance corner</button>
+<button id="reset" type="button">Reset view</button>
+<button id="glass" type="button" aria-pressed="true">See-through</button>
+</div>
+</main>
+<aside>
+<h1>One-sided dice</h1>
+<p>Solid all the way through, no hidden weight. However you set one of these down, it rolls back to the same face. The only exception is a perfect balance on one corner. More faces buy more margin for error.</p>
+<nav id="pick" class="row" aria-label="Number of faces"></nav>
+<h2 id="name" aria-live="polite"></h2>
+<dl id="facts"></dl>
+<h2>Margin against number of faces</h2>
+<svg id="chart" viewBox="0 0 352 236" role="group" aria-label="Centre tolerance and face accuracy against number of faces, logarithmic scale"></svg>
+<ul id="key"></ul>
+<h2>Download this solid</h2>
+<p class="dim">The JSON file holds the exact integer planes. The meshes are in millimetres at a volume of one litre, rounded to nine decimals.</p>
+<div class="row"><button id="djson" type="button">Planes, JSON</button><button id="dbin" type="button">Mesh, binary STL</button><button id="dasc" type="button">Mesh, ASCII STL</button></div>
+<h2>Before you print one</h2>
+<p class="dim">The certified number says how far the centre of mass may move if the shape is perfect. It is not a machining tolerance. By a linear estimate, which is not certified, the faces themselves must be placed far more accurately, to <span id="acc"></span> at this size. A printed copy may therefore come to rest on other faces. Both numbers grow in proportion to the length of the solid.</p>
+<p class="dim">These are the best solids found so far, not proven optimal. The rolling here follows the steepest way down, without speed or friction.</p>
+</aside>
+<script type="application/json" id="meshes">@@MESHES@@</script>
+@@TABLES@@
+<script>
+"use strict";
+const $ = id => document.getElementById(id), S = JSON.parse($("meshes").textContent), REF = @@REFERENCE@@;
+const INK = "#ebebe8", DIM = "#8f8f8a", REST = "#cfa465", TOP = "#8fb4cf", BIG = 40, FONT = "13px system-ui,-apple-system,'Segoe UI',sans-serif";
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const mix = (a, s, b, t) => [a[0] * s + b[0] * t, a[1] * s + b[1] * t, a[2] * s + b[2] * t], unit = a => mix(a, 1 / Math.sqrt(dot(a, a)), a, 0);
+const el = (tag, txt) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; return e; };
+
+/* ---- geometry of one solid, once per selection ---- */
+function build(m) {
+  const doc = JSON.parse($("t" + m.faces).textContent), planes = doc.planes;
+  const N = planes.map(p => { const [a, b, c] = p, r = Math.sqrt(a * a + b * b + c * c); return [a / r, b / r, c / r]; });
+  const C = doc.centroid_mm_at_one_litre.map(Number), V = m.corners.map(v => sub(v, C)), edges = new Map(), near = V.map(() => new Set());
+  m.loops.forEach((f, i) => f.forEach((a, k) => {
+    const b = f[(k + 1) % f.length], key = Math.min(a, b) + "-" + Math.max(a, b);
+    if (!edges.has(key)) edges.set(key, {a, b, f: []});
+    edges.get(key).f.push(i); near[a].add(b); near[b].add(a);
+  }));
+  return {m, doc, N, V, edges, near: near.map(s => [...s]), size: Math.max(...V.map(v => Math.sqrt(dot(v, v))))};
+}
+const edgeOf = (s, a, b) => s.edges.get(Math.min(a, b) + "-" + Math.max(a, b));
+
+/* ---- quasi-static rolling: steepest descent of the height of the centre, as arcs of the downward direction ---- */
+function rollPath(s, u) {
+  const path = [];
+  let cell = {v: s.V.reduce((b, v, i) => dot(v, u) > dot(s.V[b], u) ? i : b, 0)};
+  for (let n = 0; n < 2000; n++) {
+    let q, t;
+    if (cell.f !== undefined) {
+      const f = s.m.loops[cell.f]; let best = null;
+      const flat = v => mix(v, 1, u, -dot(v, u));
+      if (f.every((a, k) => dot(cross(u, sub(s.V[f[(k + 1) % f.length]], s.V[a])), mix(s.V[a], -1, s.V[a], 0)) > 0)) return {path, face: cell.f};
+      f.forEach((a, k) => {
+        const b = f[(k + 1) % f.length], A = flat(s.V[a]), d = sub(s.V[b], s.V[a]), x = Math.max(0, Math.min(1, -dot(A, d) / dot(d, d))), p = mix(A, 1, d, x), r = dot(p, p);
+        if (!best || r < best.r) best = {r, a, b, x};
+      });
+      cell = best.x > 0 && best.x < 1 ? {e: [best.a, best.b], from: cell.f} : {v: best.x > 0 ? best.b : best.a};
+    }
+    if (cell.e) {
+      const [a, b] = cell.e, A = s.V[a], d = sub(s.V[b], A), x = -dot(A, d) / dot(d, d);
+      if (x <= 0) cell = {v: a}; else if (x >= 1) cell = {v: b};
+      else {
+        const p = mix(A, 1, d, x), g = mix(p, -1, u, dot(p, u)), to = edgeOf(s, a, b).f.reduce((i, j) => dot(g, sub(s.N[i], u)) > dot(g, sub(s.N[j], u)) ? i : j);
+        const w = s.N[to]; q = mix(w, 1, u, -dot(w, u)); t = Math.atan2(Math.sqrt(dot(q, q)), dot(w, u)); q = unit(q);
+        path.push({u, q, t}); u = w; cell = {f: to}; continue;
+      }
+    }
+    const w = s.V[cell.v], g = mix(w, -1, u, dot(w, u)); if (dot(g, g) < 1e-18) return null;
+    q = unit(g); t = Infinity; let hit = -1;
+    for (const v of s.near[cell.v]) { const d = sub(s.V[v], w), b = dot(d, q), a = Math.min(0, dot(d, u)); if (b > 1e-9) { const r = Math.atan2(-a, b); if (r < t) { t = r; hit = v; } } }
+    path.push({u, q, t}); u = unit(mix(u, Math.cos(t), q, Math.sin(t))); cell = {e: [cell.v, hit]};
+  }
+  return null;
+}
+const turnAbout = (k, a) => { const c = Math.cos(a), s = Math.sin(a), [x, y, z] = k, i = 1 - c; return [[c + x * x * i, x * y * i - z * s, x * z * i + y * s], [y * x * i + z * s, c + y * y * i, y * z * i - x * s], [z * x * i - y * s, z * y * i + x * s, c + z * z * i]]; };
+const mul = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+const app = (A, v) => [dot(A[0], v), dot(A[1], v), dot(A[2], v)];
+function settle(s, u) { /* rotation that points the body direction u straight down, long side across the view */
+  const far = s.V[s.doc.unstable_corner], x = unit(mix(far, 1, u, -dot(far, u))), z = mix(u, -1, u, 0); return [x, cross(z, x), z];
+}
+const heightOf = s => Math.max(...s.V.map(v => -dot(M[2], v)));
+
+/* ---- state ---- */
+let cur = -1, s = null, M = null, az = 0, elev = 0, zoom = 1, glass = true, W = 0, H = 0, queued = false, anim = null, fly = null;
+const HOME = [-0.62, 0.3];
+const ov = $("over"), g = ov.getContext("2d"), cv = $("gl"), gl = cv.getContext("webgl", {antialias: true, alpha: false});
+const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+
+/* ---- WebGL ---- */
+let P = null;
+if (gl) {
+  const prog = (v, f) => { const p = gl.createProgram(); for (const [t, x] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, "precision highp float;" + x); gl.compileShader(h); gl.attachShader(p, h); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); const o = {p}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; o[n] = gl.getUniformLocation(p, n); } for (let i = gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i--;) { const n = gl.getActiveAttrib(p, i).name; o[n] = gl.getAttribLocation(p, n); } return o; };
+  P = {
+    face: prog("attribute vec3 pos,nor;attribute float mark;uniform mat4 vp;uniform mat3 rot;uniform vec3 at;uniform float scale;varying vec3 n;varying float k;void main(){n=rot*nor;k=mark;gl_Position=vp*vec4(rot*(pos*scale)+at,1.);}",
+      "uniform vec3 eye,base,accent;uniform float alpha,dark;varying vec3 n;varying float k;void main(){vec3 m=normalize(n);float l=.30+.52*max(0.,dot(m,normalize(vec3(-.35,-.55,.9))))+.20*max(0.,dot(m,eye));l*=dark;vec3 c=mix(base*l,accent*(.55+.45*l),k);gl_FragColor=vec4(c,mix(alpha,max(alpha,.85),k));}"),
+    line: prog("attribute vec3 a,b;attribute vec2 c;uniform mat4 vp;uniform mat3 rot;uniform vec3 at;uniform vec2 px;uniform float w;void main(){vec4 A=vp*vec4(rot*a+at,1.),B=vp*vec4(rot*b+at,1.);vec2 d=(B.xy/B.w-A.xy/A.w)*px;d=length(d)>1e-6?normalize(d):vec2(1.,0.);vec4 q=c.x<.5?A:B;vec2 o=(vec2(-d.y,d.x)*c.y+d*(c.x*2.-1.)*.5)*w/px;q.xy+=o*q.w;q.z-=.0006*q.w;gl_Position=q;}",
+      "uniform vec4 col;void main(){gl_FragColor=col;}")};
+  P.buf = {};
+  const put = (n, a) => { P.buf[n] = P.buf[n] || gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, P.buf[n]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); return a.length; };
+  P.load = s => {
+    const t = [], e = [], h = [];
+    s.m.loops.forEach((f, i) => { for (let k = 1; k + 1 < f.length; k++) for (const v of [f[0], f[k], f[k + 1]]) t.push(...s.V[v], ...s.N[i], i === s.doc.stable_face ? 1 : 0); });
+    const quad = (o, a, b) => { for (const [x, y] of [[0, -1], [0, 1], [1, -1], [1, -1], [0, 1], [1, 1]]) o.push(...a, ...b, x, y); };
+    for (const x of s.edges.values()) quad(e, s.V[x.a], s.V[x.b]);
+    s.m.loops[s.doc.stable_face].forEach((a, k, f) => quad(h, s.V[a], s.V[f[(k + 1) % f.length]]));
+    P.nt = put("tri", t) / 7; P.ne = put("edge", e) / 8; P.nh = put("rim", h) / 8;
+  };
+  const ball = []; for (let i = 0; i < 24; i++) for (let j = 0; j < 36; j++) { const p = (i, j) => { const a = Math.PI * i / 24, b = Math.PI * j / 18; return [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)]; }; const q = [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j), p(i + 1, j + 1), p(i, j + 1)]; for (const v of q) ball.push(...v, ...v, 0); }
+  P.nb = put("ball", ball) / 7;
+  const ring = []; for (let r = 1; r < 4; r++) for (let i = 0; i < 72; i++) { const c = i => [46 * r * Math.cos(i * Math.PI / 36), 46 * r * Math.sin(i * Math.PI / 36), 0]; for (const [x, y] of [[0, -1], [0, 1], [1, -1], [1, -1], [0, 1], [1, 1]]) ring.push(...c(i), ...c(i + 1), x, y); }
+  P.ng = put("ring", ring) / 8;
+}
+function camera() {
+  const ce = Math.cos(elev), eye = [Math.sin(az) * ce, -Math.cos(az) * ce, Math.sin(elev)], right = [Math.cos(az), Math.sin(az), 0], up = cross(eye, right);
+  const L = barTop() / 2, D = 620, f = 2 * D / (262 / zoom) * Math.min(1 - 2 * L / H + 0.1, (W / H) / 1.12), target = [0, 0, 46], n = 200, z = 1400;
+  const pro = p => { const d = sub(p, target), x = dot(d, right), y = dot(d, up), w = D - dot(d, eye); return [W / 2 + x * f / w * H / 2, H / 2 - L - y * f / w * H / 2, w]; };
+  const a = f * H / W, lift = 2 * L / H, A = (z + n) / (z - n), B = 2 * z * n / (z - n), t = [-dot(right, target), -dot(up, target), -dot(eye, target)];
+  const c = i => [a * right[i], f * up[i] - lift * eye[i], -A * eye[i], -eye[i]];
+  const vp = new Float32Array([...c(0), ...c(1), ...c(2), a * t[0], f * t[1] + lift * (D - t[2]), A * (D - t[2]) - B, D - t[2]]);
+  return {eye, pro, vp};
+}
+function drawGL(cam, at) {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), rot = m => new Float32Array([m[0][0], m[1][0], m[2][0], m[0][1], m[1][1], m[2][1], m[0][2], m[1][2], m[2][2]]);
+  const I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(21 / 255, 21 / 255, 21 / 255, 1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  const on = (p, buf, step, list) => { gl.useProgram(p.p); gl.bindBuffer(gl.ARRAY_BUFFER, P.buf[buf]); for (let i = 0; i < 4; i++) gl.disableVertexAttribArray(i); let o = 0; for (const [n, k] of list) { gl.enableVertexAttribArray(p[n]); gl.vertexAttribPointer(p[n], k, gl.FLOAT, false, step * 4, o * 4); o += k; } gl.uniformMatrix4fv(p.vp, false, cam.vp); };
+  const faces = (buf, n, m, pos, scale, base, alpha, dark) => { const p = P.face; on(p, buf, 7, [["pos", 3], ["nor", 3], ["mark", 1]]); gl.uniformMatrix3fv(p.rot, false, rot(m)); gl.uniform3fv(p.at, pos); gl.uniform1f(p.scale, scale); gl.uniform3fv(p.eye, cam.eye); gl.uniform3fv(p.base, rgb(base)); gl.uniform3fv(p.accent, rgb(REST)); gl.uniform1f(p.alpha, alpha); gl.uniform1f(p.dark, dark); gl.drawArrays(gl.TRIANGLES, 0, n); };
+  const lines = (buf, n, m, pos, col, alpha, w) => { const p = P.line; on(p, buf, 8, [["a", 3], ["b", 3], ["c", 2]]); gl.uniformMatrix3fv(p.rot, false, rot(m)); gl.uniform3fv(p.at, pos); gl.uniform2f(p.px, W, H); gl.uniform1f(p.w, w); gl.uniform4f(p.col, ...rgb(col), alpha); gl.drawArrays(gl.TRIANGLES, 0, n); };
+  gl.disable(gl.CULL_FACE); gl.depthMask(false); lines("ring", P.ng, I, [0, 0, 0], DIM, 0.32, 1);
+  gl.depthMask(true); gl.enable(gl.CULL_FACE);
+  if (glass) {
+    gl.depthMask(false); gl.cullFace(gl.FRONT); faces("tri", P.nt, M, at, 1, INK, 0.5, 0.42);
+    gl.disable(gl.CULL_FACE); lines("edge", P.ne, M, at, DIM, 0.28, 1);
+    gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.depthMask(true); faces("ball", P.nb, I, at, s.tol * BIG / 1000, INK, 0.95, 1);
+    gl.depthMask(false); faces("tri", P.nt, M, at, 1, INK, 0.3, 0.9);
+    gl.colorMask(false, false, false, false); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); faces("tri", P.nt, M, at, 1, INK, 1, 1); gl.colorMask(true, true, true, true);
+  } else { gl.cullFace(gl.BACK); faces("tri", P.nt, M, at, 1, INK, 1, 1.05); }
+  gl.disable(gl.CULL_FACE); lines("edge", P.ne, M, at, glass ? INK : "#151515", glass ? 0.5 : 0.85, 1.1);
+  if (glass) gl.disable(gl.DEPTH_TEST); lines("rim", P.nh, M, at, REST, 1, 2.4);
+}
+/* Without WebGL: front faces of a convex solid never overlap, so plain filled polygons are exact. */
+function draw2D(cam, X) {
+  const eye = cam.eye, L = unit([-0.35, -0.55, 0.9]), Q = X.map(cam.pro);
+  g.fillStyle = "#151515"; g.fillRect(0, 0, W, H);
+  for (const back of glass ? [true, false] : [false]) s.m.loops.forEach((f, i) => {
+    const area = f.reduce((t, a, k) => { const p = Q[a], q = Q[f[(k + 1) % f.length]]; return t + p[0] * q[1] - p[1] * q[0]; }, 0);
+    if ((area > 0) !== back) return;
+    const n = app(M, s.N[i]), l = Math.round(235 * Math.min(1, 0.3 + 0.52 * Math.max(0, dot(n, L)) + 0.2 * Math.max(0, dot(n, eye)))), mark = i === s.doc.stable_face;
+    g.beginPath(); f.forEach((a, k) => k ? g.lineTo(Q[a][0], Q[a][1]) : g.moveTo(Q[a][0], Q[a][1])); g.closePath();
+    g.globalAlpha = mark ? 0.9 : glass ? 0.3 : 1; g.fillStyle = mark ? REST : `rgb(${l},${l},${l - 3})`; g.fill(); g.globalAlpha = back ? 0.25 : 0.6; g.strokeStyle = glass ? INK : "#151515"; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1;
+  });
+  if (glass) { const c = cam.pro([0, 0, heightOf(s)]), e = cam.pro(mix([0, 0, heightOf(s)], 1, cross(eye, [Math.cos(az), Math.sin(az), 0]), s.tol * BIG / 1000)); g.beginPath(); g.arc(c[0], c[1], Math.hypot(e[0] - c[0], e[1] - c[1]), 0, 7); g.fillStyle = "#ebebe8cc"; g.fill(); }
+}
+function frame(now) {
+  queued = false;
+  if (anim) step(now);
+  if (fly) { const x = Math.min(1, (now - fly.t0) / 500), e = x * x * (3 - 2 * x); az = fly.a[0] + (fly.b[0] - fly.a[0]) * e; elev = fly.a[1] + (fly.b[1] - fly.a[1]) * e; zoom = fly.a[2] + (fly.b[2] - fly.a[2]) * e; if (x === 1) fly = null; else ask(); }
+  const at = [0, 0, heightOf(s)], cam = camera(), X = s.V.map(v => mix(app(M, v), 1, at, 1));
+  g.clearRect(0, 0, W, H);
+  if (gl) drawGL(cam, at); else draw2D(cam, X);
+  labels(cam, X, at);
+}
+/* ---- labels ---- */
+const barTop = () => $("bar").offsetHeight + 18;
+function labels(cam, X, at) {
+  g.font = FONT; g.textBaseline = "middle"; g.lineWidth = 1;
+  const Q = X.map(cam.pro), box = [Math.min(...Q.map(q => q[0])), Math.min(...Q.map(q => q[1])), Math.max(...Q.map(q => q[0])), Math.max(...Q.map(q => q[1]))], used = [];
+  const note = (p, txt, col, x, y) => { /* text centred near (x, y), outside the solid where the window allows it */
+    const w = g.measureText(txt).width + 12, h = 22, fit = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    x = fit(x, w / 2 + 8, W - w / 2 - 8); y = fit(y, 58, H - barTop() - 16);
+    for (const o of used) if (Math.abs(x - o[0]) < (w + o[2]) / 2 + 6 && Math.abs(y - o[1]) < h + 4) y = o[1] + (y < o[1] ? -h - 5 : h + 5);
+    used.push([x, y, w]);
+    g.strokeStyle = col; g.globalAlpha = 0.75; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(fit(p[0], x - w / 2, x + w / 2), fit(p[1], y - h / 2, y + h / 2)); g.stroke(); g.globalAlpha = 1;
+    g.fillStyle = "#151515d9"; g.fillRect(x - w / 2, y - h / 2, w, h); g.fillStyle = col; g.textAlign = "center"; g.fillText(txt, x, y + 1);
+  };
+  const c = cam.pro(at), v = X[s.doc.unstable_corner], t = cam.pro(v), front = s.doc.unstable_corner_on_faces.some(i => { const n = app(M, s.N[i]); const e = mix(mix([0, 0, 46], 1, cam.eye, 620), 1, v, -1); return dot(n, e) > 0; });
+  g.beginPath(); g.arc(t[0], t[1], 5.5, 0, 7); g.strokeStyle = g.fillStyle = TOP; g.lineWidth = 2; if (front) g.fill(); else if (glass) g.stroke();
+  if (glass) { g.beginPath(); g.arc(c[0], c[1], 2.6, 0, 7); g.fillStyle = s.tol * BIG / 1000 > 5 ? "#151515" : INK; g.fill(); }
+  g.lineWidth = 1;
+  if (front || glass) note(t, "Only balancing corner", TOP, t[0] + (t[0] > (box[0] + box[2]) / 2 ? 70 : -70), t[1] + (t[1] > (box[1] + box[3]) / 2 + 60 ? 38 : -38));
+  const f = s.m.loops[s.doc.stable_face], r = cam.pro(f.reduce((a, i) => mix(a, 1, X[i], 1 / f.length), [0, 0, 0])), seen = dot(app(M, s.N[s.doc.stable_face]), sub(mix([0, 0, 46], 1, cam.eye, 620), X[f[0]])) > 0;
+  if (seen || glass) note(r, anim ? "Resting face" : "Rests here", REST, r[0], r[1] > (box[1] + box[3]) / 2 ? box[3] + 30 : box[1] - 26);
+  if (glass) note(c, "Centre of mass, margin drawn " + BIG + "\u00d7", INK, box[0] + (box[2] - box[0]) * 0.3, box[1] - 26);
+}
+/* ---- rolling animation ---- */
+const say = t => { $("say").textContent = t; };
+function drop(u) {
+  const r = rollPath(s, u); if (!r) return drop(randomDown());
+  fly = null; anim = {path: r.path, face: r.face, i: 0, a: 0, last: 0, base: settle(s, u), total: r.path.reduce((t, p) => t + p.t, 0)}; M = anim.base;
+  say("Set down in a random position. Rolling\u2026"); ask(); return r;
+}
+function step(now) {
+  const A = anim; if (!A.last) A.last = now + 450;
+  let d = Math.max(0, now - A.last) / 1000 * Math.max(0.9, A.total / 5); if (now > A.last) A.last = now;
+  if (still.matches) d = Infinity;
+  while (A.i < A.path.length) {
+    const p = A.path[A.i], k = cross(p.u, p.q);
+    if (A.a + d < p.t) { A.a += d; M = mul(A.base, turnAbout(k, -A.a)); break; }
+    d -= p.t - A.a; A.a = 0; A.base = M = mul(A.base, turnAbout(k, -p.t)); A.i++;
+  }
+  if (A.i < A.path.length) ask(); else { anim = null; say("At rest on the one stable face, after turning " + Math.round(A.total * 180 / Math.PI) + "\u00b0."); }
+}
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const randomDown = () => { const z = 2 * Math.random() - 1, a = 2 * Math.PI * Math.random(), r = Math.sqrt(1 - z * z); return [r * Math.cos(a), r * Math.sin(a), z]; };
+const rest = () => { anim = null; M = settle(s, s.N[s.doc.stable_face]); };
+function look(a, e, z) { while (az - a > Math.PI) az -= 2 * Math.PI; while (a - az > Math.PI) az += 2 * Math.PI; fly = {t0: performance.now(), a: [az, elev, zoom], b: [a, e, z]}; if (still.matches) { [az, elev, zoom] = fly.b; fly = null; } ask(); }
+
+/* ---- files ---- */
+const triangles = () => { const out = [], X = s.m.corners; s.m.loops.forEach((f, i) => { for (let k = 1; k + 1 < f.length; k++) out.push([s.N[i], X[f[0]], X[f[k]], X[f[k + 1]]]); }); return out; };
+function asciiSTL() {
+  const o = ["solid " + s.doc.name], n = v => v.map(x => x.toFixed(9)).join(" ");
+  for (const [m, a, b, c] of triangles()) o.push("facet normal " + n(m), " outer loop", "  vertex " + n(a), "  vertex " + n(b), "  vertex " + n(c), " endloop", "endfacet");
+  o.push("endsolid " + s.doc.name); return o.join("\n") + "\n";
+}
+function binarySTL() {
+  const T = triangles(), b = new ArrayBuffer(84 + 50 * T.length), d = new DataView(b);
+  (s.doc.name + " | one-sided solid, 1 litre, millimetres | Keven Crick 2026, Apache-2.0").padEnd(80).split("").forEach((c, i) => d.setUint8(i, c.charCodeAt(0)));
+  d.setUint32(80, T.length, true); T.forEach((t, i) => t.flat().forEach((x, k) => d.setFloat32(84 + 50 * i + 4 * k, x, true))); return b;
+}
+const files = {json: () => $("t" + s.m.faces).textContent, "binary.stl": binarySTL, "ascii.stl": asciiSTL};
+function save(kind) { const a = el("a"); a.href = URL.createObjectURL(new Blob([files[kind]()], {type: kind === "json" ? "application/json" : "model/stl"})); a.download = s.doc.name + "." + kind; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+
+/* ---- side panel ---- */
+const um = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2);
+function chart() {
+  const c = $("chart"), NS = "http://www.w3.org/2000/svg", mk = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; return e; };
+  const x = f => 40 + (f - 110) / 92 * 302, y = v => 204 - (Math.log10(v) + 0.7) / 3.8 * 194, items = [];
+  for (const [v, t] of [[0.4, "0.4"], [1, "1"], [10, "10"], [100, "100"], [1000, "1000"]]) { items.push(mk("line", {x1: 40, x2: 342, y1: y(v), y2: y(v), stroke: "#3a3a38"}), mk("text", {x: 34, y: y(v) + 4, "text-anchor": "end"}, t)); }
+  for (const f of [112, 125, 150, 175, 200]) items.push(mk("text", {x: x(f), y: 220, "text-anchor": "middle"}, f));
+  items.push(mk("text", {x: 40, y: 234}, "faces; vertical axis in micrometres at one litre"));
+  const line = (k, a) => mk("polyline", {points: S.map(m => x(m.faces) + "," + y(m[k])).join(" "), fill: "none", ...a});
+  items.push(line("tol", {stroke: INK, "stroke-width": 1.5}), line("acc", {stroke: DIM, "stroke-width": 1.5, "stroke-dasharray": "4 4"}));
+  S.forEach((m, i) => {
+    items.push(mk("circle", {cx: x(m.faces), cy: y(m.tol), r: i === cur ? 6 : 3, fill: INK}), mk("circle", {cx: x(m.faces), cy: y(m.acc), r: i === cur ? 6 : 3, fill: "#1d1d1c", stroke: DIM, "stroke-width": 1.5}));
+    const h = mk("rect", {class: "hit", x: x(m.faces) - Math.min(8, 1.65 + (i > 6 ? 6 : 0)), y: 8, width: 2 * Math.min(8, 1.65 + (i > 6 ? 6 : 0)), height: 200, fill: "transparent"}); h.append(mk("title", {}, m.faces + " faces: " + um(m.tol) + " \u00b5m and " + um(m.acc) + " \u00b5m")); h.onclick = () => go(i); items.push(h);
+  });
+  const p = [x(112), y(REF.um)]; items.push(mk("path", {d: `M${p[0] - 4} ${p[1] - 4}l8 8m0 -8l-8 8`, stroke: REST, "stroke-width": 2}));
+  c.replaceChildren(...items);
+}
+function select(i) {
+  cur = i; s = build(S[i]); s.tol = S[i].tol; if (gl) P.load(s); rest(); say("");
+  document.querySelectorAll("#pick button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+  const d = s.doc; $("name").textContent = d.faces + " faces, " + d.edges + " edges, " + d.corners + " corners"; $("acc").textContent = "about " + um(S[i].acc) + " \u00b5m";
+  const rows = [["Certified centre tolerance", d.certified_centre_tolerance_um_at_one_litre + " \u00b5m", "Radius of a ball around the centre of mass, at one litre. Anywhere inside it, the solid keeps one stable face and one balancing corner."],
+    ["Estimated face accuracy needed", um(S[i].acc) + " \u00b5m", "All faces off at once, worst case. Linear estimate, not certified."],
+    ["Against the best public 112-face solid", (Math.floor(S[i].tol / REF.um * 100) / 100).toFixed(2) + "\u00d7", "Its centre tolerance is " + REF.um.toFixed(3) + " \u00b5m by the same program." + (d.faces > 112 ? " This solid has more faces." : "")]];
+  $("facts").replaceChildren(...rows.flatMap(([k, v, n]) => { const e = el("dd", v); e.append(el("small", n)); return [el("dt", k), e]; }));
+  chart(); ask();
+}
+function go(i) { select(i); history.replaceState(null, "", "#" + S[i].faces); }
+$("key").replaceChildren(...[["background:" + INK, "Centre tolerance, certified"], ["border:2px dashed " + DIM, "Face accuracy, estimate only"], ["color:" + REST, "Best public 112-face solid, centre tolerance"]].map(([c, t], i) => { const l = el("li"), b = el("i"); b.style.cssText = c; if (i === 2) { b.textContent = "\u00d7"; b.style.cssText += ";font:700 20px/14px system-ui;text-align:center"; } l.append(b, el("span", t)); return l; }));
+S.forEach((m, i) => { const b = el("button", m.faces); b.type = "button"; b.onclick = () => go(i); $("pick").append(b); });
+
+/* ---- input ---- */
+const setZoom = z => { fly = null; zoom = Math.max(0.5, Math.min(12, z)); ask(); }, turn = (dx, dy) => { fly = null; az -= dx; elev = Math.max(-1.55, Math.min(1.55, elev + dy)); ask(); };
+const pts = new Map();
+ov.onpointerdown = e => { ov.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); };
+ov.onpointermove = e => {
+  const p = pts.get(e.pointerId); if (!p) return;
+  if (pts.size === 1) turn((e.clientX - p[0]) * 0.008, (e.clientY - p[1]) * 0.008);
+  else if (pts.size === 2) { const o = [...pts].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (a > 0) setZoom(zoom * b / a); }
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+};
+ov.onpointerup = ov.onpointercancel = e => pts.delete(e.pointerId);
+ov.addEventListener("wheel", e => { e.preventDefault(); setZoom(zoom * Math.exp(-e.deltaY * 0.0014)); }, {passive: false});
+ov.onkeydown = e => { const k = {ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1]}[e.key]; if (k) { e.preventDefault(); turn(...k); } else if (e.key === "+" || e.key === "=") setZoom(zoom * 1.15); else if (e.key === "-") setZoom(zoom / 1.15); };
+$("roll").onclick = () => drop(randomDown());
+$("below").onclick = () => { if (anim) rest(); look(HOME[0], -1.05, 1.15); };
+$("corner").onclick = () => { if (anim) rest(); const v = app(M, s.V[s.doc.unstable_corner]); look(Math.atan2(v[0], -v[1]) + 0.35, Math.max(-0.2, Math.min(1.1, Math.atan2(v[2], Math.hypot(v[0], v[1])))) + 0.1, 1.6); };
+$("reset").onclick = () => { if (anim) rest(); say(""); look(HOME[0], HOME[1], 1); };
+$("glass").onclick = e => { glass = !glass; e.currentTarget.setAttribute("aria-pressed", String(glass)); ask(); };
+$("djson").onclick = () => save("json"); $("dbin").onclick = () => save("binary.stl"); $("dasc").onclick = () => save("ascii.stl");
+new ResizeObserver(() => { const b = ov.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; for (const c of [ov, cv]) { c.width = Math.round(W * d); c.height = Math.round(H * d); } g.setTransform(d, 0, 0, d, 0, 0); ask(); }).observe(ov);
+[az, elev] = HOME; { const b = ov.getBoundingClientRect(); W = b.width; H = b.height; }
+select(Math.max(0, S.findIndex(m => "#" + m.faces === location.hash)));
+</script>
+</body>
+</html>

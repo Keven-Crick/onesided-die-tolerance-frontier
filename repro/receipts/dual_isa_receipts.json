@@ -1,0 +1,241 @@
+{
+ "description": "Every computation ran once on x86_64 and once on aarch64, first with the original scripts and then again with the published sources. All runs passed.",
+ "how_to_read": {
+  "original_script_sha256": "script of the original runs; it differs from the published one only in comments, docstrings and string constants, and is not shipped because it carries internal file names",
+  "source_structure_sha256": "hash of the syntax tree with string constants blanked and docstrings dropped; equal for the original and the published script, recomputed from the published one by verify_all.py",
+  "canonical_digest": "SHA-256 of the 'core' object as sorted compact JSON; it contains no timings and no machine data"
+ },
+ "computations": [
+  {
+   "name": "frontier",
+   "description": "fourteen solids with 112 to 200 faces, ten public solids, controls",
+   "script": "src/frontier_certifier.py",
+   "arguments": "solids=data/inputs/frontier_solids.json out=result.json",
+   "original_script_sha256": "79c74e6da6a8caa87bd7243abb182abe02ba4e2f62c0f6831c218583c21a0b0a",
+   "published_script_sha256": "7fa0d01b42d36953c374018acf8c1edb26928e467ba143d91e3196b1a7cb99c8",
+   "source_structure_sha256": "e5de8bbed8a8b8de3ca4feab608d64b4913725c387f19de6b0ce66f4046dd765",
+   "original_runs": [
+    {
+     "isa": "x86_64",
+     "python": "3.12.3",
+     "verdict": "PASS",
+     "canonical_digest": "417bd795cee09ca694e20443c475a156827f4a1fa9aa6e50c7e305ba294eb221",
+     "result_sha256": "32eb7fda7e9705b40d1933de2b3e5fb4a4ebdfa6dce6c29ec456e4014ba11cf5",
+     "wall_s": 805.38
+    },
+    {
+     "isa": "aarch64",
+     "python": "3.14.4",
+     "verdict": "PASS",
+     "canonical_digest": "417bd795cee09ca694e20443c475a156827f4a1fa9aa6e50c7e305ba294eb221",
+     "result_sha256": "28e9473cfcd0340fefc9fa84dc6ce723d8ed3f4722d7ff869fa021983e20cf49",
+     "wall_s": 218.61
+    }
+   ],
+   "published_source_runs": [
+    {
+     "isa": "x86_64",
+     "python": "3.12.3",
+     "verdict": "PASS",
+     "canonical_digest": "417bd795cee09ca694e20443c475a156827f4a1fa9aa6e50c7e305ba294eb221",
+     "result_file": "data/results/frontier_certificate.json",
+     "result_sha256": "92552ce5463c419acd1390b2deee5cf015e1cffdff83541aea2029067410ab5e",
+     "wall_s": 767.15
+    },
+    {
+     "isa": "aarch64",
+     "python": "3.12.3",
+     "verdict": "PASS",
+     "canonical_digest": "417bd795cee09ca694e20443c475a156827f4a1fa9aa6e50c7e305ba294eb221",
+     "result_file": "repro/receipts/results_aarch64/frontier_certificate.json",
+     "result_sha256": "cdaf07fb16fda1c188939914cf7be8ef3c7d83770ae284d001360409a7090ece",
+     "wall_s": 237.68
+    }
+   ]
+  },
+  {
+   "name": "public_solids",
+   "description": "four public and two earlier solids with 111 and 112 faces",
+   "script": "src/public_solids_certifier.py",
+   "arguments": "solids=data/inputs/comparison_solids.json out=result.json",
+   "original_script_sha256": "99fd5615f08336cdda5905fb81ff44572ee273458cda5879dad4205521795888",
+   "published_script_sha256": "941f1204fd41f970962910fd15ee3f9341d90d4faa073f853f41aa973f1e40f0",
+   "source_structure_sha256": "30e813dc3ac18da21f313d4317a021161a32ac864662406fcba51cfcdf631480",
+   "original_runs": [
+    {
+     "isa": "x86_64",
+     "python": "3.14.4",
+     "verdict": "PASS",
+     "canonical_digest": "8f7bc9a9b8e08c6c86a0b052dcb2ee467bde973148f72b86edcf452da8821f6d",
+     "result_sha256": "4e5d0ad311efc58096ca7937966f3eced05e39d9625ee5f416b9f197bb7d701a",
+     "wall_s": 6.99
+    },
+    {
+     "isa": "aarch64",
+     "python": "3.12.3",
+     "verdict": "PASS",
+     "canonical_digest": "8f7bc9a9b8e08c6c86a0b052dcb2ee467bde973148f72b86edcf452da8821f6d",
+     "result_sha256": "87ed8234a8904a05149339fc0b8920e0d3b8633a895b1be92a172539f136699a",
+     "wall_s": 7.63
+    }
+   ],
+   "published_source_runs": [
+    {
+     "isa": "x86_64",
+     "python": "3.12.3",
+     "verdict": "PASS",
+     "canonical_digest": "ff3e91d8cb0b17cbe2256f6fccb4a6badf92fae4e2cdcc0fe34cb73c6a8a6239",
+     "result_file": "data/results/public_solids_check.json",
+     "result_sha256": "adf33a5d019ef6339ba624aa8c676898b008b94c351110a93ff9cfc138b01554",
+     "wall_s": 58.55
+    },
+    {
+     "isa": "aarch64",
+     "python": "3.12.3",
+     "verdict": "PASS",
+     "canonical_digest": "ff3e91d8cb0b17cbe2256f6fccb4a6badf92fae4e2cdcc0fe34cb73c6a8a6239",
+     "result_file": "repro/receipts/results_aarch64/public_solids_check.json",
+     "result_sha256": "a3901db9eb0079ebd102cf5f9d55c0b4e67c6d7efdc45cffea6fe7d6e14b6615",
+     "wall_s": 10.78
+    }
+   ],
+   "note": "two solids carry other names in the published input, so the digest of the published runs differs from that of the original runs; planes and results are the same"
+  },
+  {
+   "name": "solid111",
+   "description": "the solid with 111 faces and nine controls that must fail",
+   "script": "src/solid111_certifier.py",
+   "arguments": "out=result.json",
+   "original_script_sha256": "24621bd1c05526f71c0df036d45bdb69f08f0f5018e4a1fe57b78e9c24521f72",
+   "published_script_sha256": "7af40cfaa89d0a04d8d89412ff05bd631ceb536da495b37457f01db9face112e",
+   "source_structure_sha256": "81ac1d20ec5d85197a88abf63e8e91d08a82bd95fc1a5547e70254ffc696a87d",
+   "original_runs": [
+    {
+     "isa": "x86_64",
+     "python": "3.14.4",
+     "verdict": "PASS",
+     "canonical_digest": "c4ceb6ac30346fed2cee298b89f142478cec885c0ee4b4212914ffdd6b2585c5",
+     "result_sha256": "a2ac2863c5b37e8f2396d86eef8bc266a936c6867c1dd8cf138398032997cd21",
+     "wall_s": 50.46
+    },
+    {
+     "isa": "aarch64",
+     "python": "3.14.4",
+     "verdict": "PASS",
+     "canonical_digest": "c4ceb6ac30346fed2cee298b89f142478cec885c0ee4b4212914ffdd6b2585c5",
+     "result_sha256": "9f9821cf300747e66b5d8077fa5fb163cfd8dd3fa2546a442c24f941a98d2c90",
+     "wall_s": 66.21
+    }
+   ],
+   "published_source_runs": [
+    {
+     "isa": "x86_64",
+     "python": "3.12.3",
+     "verdict": "PASS",
+     "canonical_digest": "c4ceb6ac30346fed2cee298b89f142478cec885c0ee4b4212914ffdd6b2585c5",
+     "result_file": "data/results/solid111_certificate.json",
+     "result_sha256": "87050a08ce75f5be97cd83a6c8c07df0354a4d8dcf820ed7c428d68fb31ea567",
+     "wall_s": 232.36
+    },
+    {
+     "isa": "aarch64",
+     "python": "3.12.3",
+     "verdict": "PASS",
+     "canonical_digest": "c4ceb6ac30346fed2cee298b89f142478cec885c0ee4b4212914ffdd6b2585c5",
+     "result_file": "repro/receipts/results_aarch64/solid111_certificate.json",
+     "result_sha256": "60a6b24320ca2d5945227527b53e71a3d0a18d5501214d5d7a28cebb5d5e6789",
+     "wall_s": 74.52
+    }
+   ]
+  }
+ ],
+ "lean": {
+  "directory": "src/lean",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "commands": [
+   "lake --wfail build OneSidedDieCert",
+   "lake --wfail build Audit",
+   "lake env lean Audit.lean (#print axioms for every public theorem)",
+   "lake env leanchecker --fresh (library and audit)"
+  ],
+  "files_sha256": {
+   "Audit.lean": "21bb6998a393c5d7e43179fa7a3485242429ff3989fa4b9c1dae67965dcbaeea",
+   "LICENSE": "fe7581f5ffa36960b64bed7def770f88e523ea98e4fc503ae09d93d50865e0fd",
+   "OneSidedDieCert/DataS111.lean": "f5a39240b922cb4c577d440137c9275737d0790aedc05aa900517d98cbc6a2cf",
+   "OneSidedDieCert/Equilibrium.lean": "90a80be6636f558a2ef1c01e7f9b81c386a2166c49e0445a2c968efee751295f",
+   "OneSidedDieCert/Polytope.lean": "d218beefc11a681f16068f5d822f8b58b207e1dee5ed94b55152ba881f8310ba",
+   "OneSidedDieCert/Vec3.lean": "f11a5e92ece6292a939b58f986d92346bbce605610f099652f9fb6978d988258",
+   "OneSidedDieCert.lean": "5377827f1a1ff46f40d8f77d2d4c4a841ef8a0a156fdac6c41ad033d6fc576d4",
+   "lake-manifest.json": "9633aca387a9f06144fae0b19a26b3fb5ce327b1703e0fa4ecd19a167772855f",
+   "lakefile.lean": "79ba8f63c127917f47c0f8257302738532b836aa2287a6026d6f781aeeca335d",
+   "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+  },
+  "runs": [
+   {
+    "verdict": "PASS",
+    "status": "COMPLETE",
+    "isa": "x86_64",
+    "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "lean_sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "theorem_count": 108,
+    "axiom_summary": {
+     "Classical.choice, Quot.sound, propext": 88,
+     "Quot.sound, propext": 3,
+     "none": 5,
+     "propext": 12
+    },
+    "audit_axioms_ok": true,
+    "errors_count": 0,
+    "warnings_count": 0,
+    "lake_build_lib_ok": true,
+    "lake_build_audit_ok": true,
+    "leanchecker_fresh_lib_ok": true,
+    "leanchecker_fresh_audit_ok": true,
+    "audit_digest": "e6b08c930360c70e5e9e709c9e7593205ed03f1a5c60818b23e925acd7bc831c",
+    "audit_sha256": "528db36bad6fb18a15c9585ec1c3d29eb3a5cdcafcdb60c2026ccc3194c8dea8",
+    "tar_sha256": "62a3324f32b19f7d7ac0f5d96b3ea5b120a5efc5149549e41c9fe0313acbd100",
+    "step_timings_s": {
+     "audit_axioms": 0.598,
+     "lake_build_audit": 0.7,
+     "lake_build_lib": 103.874,
+     "leanchecker_fresh_audit": 80.712,
+     "leanchecker_fresh_lib": 82.463
+    },
+    "result_sha256": "71fb1c270f808b70a6d9e997574dcfc77afff92d13d9eea725b45f4c538d3a99"
+   },
+   {
+    "verdict": "PASS",
+    "status": "COMPLETE",
+    "isa": "aarch64",
+    "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "lean_sha256": "0575085986a3f5e80231fe297f710449847b31248919325df4af334b8cd33735",
+    "theorem_count": 108,
+    "axiom_summary": {
+     "Classical.choice, Quot.sound, propext": 88,
+     "Quot.sound, propext": 3,
+     "none": 5,
+     "propext": 12
+    },
+    "audit_axioms_ok": true,
+    "errors_count": 0,
+    "warnings_count": 0,
+    "lake_build_lib_ok": true,
+    "lake_build_audit_ok": true,
+    "leanchecker_fresh_lib_ok": true,
+    "leanchecker_fresh_audit_ok": true,
+    "audit_digest": "e6b08c930360c70e5e9e709c9e7593205ed03f1a5c60818b23e925acd7bc831c",
+    "audit_sha256": "528db36bad6fb18a15c9585ec1c3d29eb3a5cdcafcdb60c2026ccc3194c8dea8",
+    "tar_sha256": "62a3324f32b19f7d7ac0f5d96b3ea5b120a5efc5149549e41c9fe0313acbd100",
+    "step_timings_s": {
+     "audit_axioms": 0.315,
+     "lake_build_audit": 0.399,
+     "lake_build_lib": 48.749,
+     "leanchecker_fresh_audit": 49.179,
+     "leanchecker_fresh_lib": 52.12
+    },
+    "result_sha256": "62de077ed6f9b8cb7a9f86d9725e209a941ee53515d28ff10882b0789b034489"
+   }
+  ],
+  "note": "README.md in this directory was rewritten for publication; all other files are byte-identical to the verified sources"
+ }
+}

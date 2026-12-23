@@ -1,0 +1,21 @@
+The One-Sided Die Tolerance Frontier
+Copyright 2026 Keven Crick
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Plane tables of other authors, included unchanged as integers so that they can be measured with the same program:
+
+data/inputs/frontier_solids.json, key "public", and data/inputs/comparison_solids.json
+  dr_jo_112_zenodo_25149617   Dr.Jo, doi:10.5281/zenodo.25149617, CC BY 4.0
+                              (also P112_OLD in src/solid111_certifier.py)
+  dr_jo_114_zenodo_25061767   Dr.Jo, doi:10.5281/zenodo.25061767, CC BY 4.0
+  batmanvane_123_pr_221417    batmanvane, submission #221417
+  futurum_dev_124_pr_222345   futurum-dev, submission #222345
+  futurum_dev_116_pr_224987   futurum-dev, submission #224987
+  granaria_113_pr_247861      granaria, submission #247861
+  mmwth_113_pr_258111         mmwth, submission #258111 (planes recomputed exactly from the corner table)
+  mikkolaaks0_112_pr_286371   mikkolaaks0, submission #286371
+  cornels_lab_112_pr_332227   cornels-lab, submission #332227
+  qadmium_111_pr_333779       qadmium, submission #333779
+
+Submissions are pull requests to https://github.com/lefttosolve2/open-math-agents (Apache-2.0).
+No endorsement by these authors is implied.

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use these solids, the software or the paper, please cite them as below."
+type: software
+title: "The One-Sided Die Tolerance Frontier: Fourteen Exactly Certified Homogeneous Convex Polyhedra with 112 to 200 Faces, One Stable Face and One Unstable Corner"
+version: 1.0.0
+date-released: 2026-12-23
+doi: "10.5281/zenodo.25552886"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25552886"
+    description: "Version DOI (1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25552885"
+    description: "Concept DOI (all versions)"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/onesided-die-tolerance-frontier"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+references:
+  - type: article
+    title: "A Homogeneous Mono-Monostatic Convex Polyhedron with 112 Faces: Coupled Centre-of-Mass Optimisation, Exact Rational Certification and the Barrier at F = 111"
+    year: 2026
+    doi: "10.5281/zenodo.25149617"
+    authors:
+      - name: "Dr.Jo"
+keywords:
+  - mono-monostatic polyhedron
+  - monostatic body
+  - static equilibrium
+  - convex polyhedra
+  - one-sided die
+  - exact rational arithmetic
+  - centre-of-mass tolerance
+  - computer-assisted proof
+  - Lean 4

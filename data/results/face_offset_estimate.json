@@ -1,0 +1,266 @@
+{
+ "status": "first-order floating-point estimate, not certified; parallel offsets of the faces only, no tilts",
+ "exact_test": "exact census after applying the estimated worst sign pattern at 0.95 and 1.05 (if needed 1.25) times the estimate; one pattern per solid, not a proof for all patterns",
+ "solids": {
+  "solid_111": {
+   "faces": 111,
+   "all_faces_offset_um_at_one_litre": 0.024177,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_112": {
+   "faces": 112,
+   "all_faces_offset_um_at_one_litre": 0.40408,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_113": {
+   "faces": 113,
+   "all_faces_offset_um_at_one_litre": 0.79457,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_114": {
+   "faces": 114,
+   "all_faces_offset_um_at_one_litre": 1.1756,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_115": {
+   "faces": 115,
+   "all_faces_offset_um_at_one_litre": 1.4987,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_116": {
+   "faces": 116,
+   "all_faces_offset_um_at_one_litre": 1.8404,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_117": {
+   "faces": 117,
+   "all_faces_offset_um_at_one_litre": 2.1859,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_118": {
+   "faces": 118,
+   "all_faces_offset_um_at_one_litre": 2.4741,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_120": {
+   "faces": 120,
+   "all_faces_offset_um_at_one_litre": 3.1005,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_125": {
+   "faces": 125,
+   "all_faces_offset_um_at_one_litre": 4.2638,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_130": {
+   "faces": 130,
+   "all_faces_offset_um_at_one_litre": 5.5233,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_140": {
+   "faces": 140,
+   "all_faces_offset_um_at_one_litre": 7.4088,
+   "limiting_cell": "V9",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_150": {
+   "faces": 150,
+   "all_faces_offset_um_at_one_litre": 8.9411,
+   "limiting_cell": "E43-42",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  "solid_175": {
+   "faces": 175,
+   "all_faces_offset_um_at_one_litre": 11.086,
+   "limiting_cell": "F123",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     2,
+     1,
+     1
+    ]
+   }
+  },
+  "solid_200": {
+   "faces": 200,
+   "all_faces_offset_um_at_one_litre": 11.047,
+   "limiting_cell": "V335",
+   "exact_census_at_worst_pattern": {
+    "0.95": [
+     1,
+     0,
+     1
+    ],
+    "1.05": [
+     1,
+     0,
+     1
+    ],
+    "1.25": [
+     2,
+     1,
+     1
+    ]
+   }
+  }
+ }
+}

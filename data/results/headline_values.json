@@ -1,0 +1,368 @@
+{
+ "description": "Every measured number in the paper, with the file and JSON pointer it comes from. 'as' says how the stored value is turned into the quoted text. verify_all.py recomputes each quote, checks that it occurs in paper/main.tex or a generated table, and checks that every decimal number in the text of the paper is listed here or under 'fixed_by_definition'.",
+ "entries": [
+  {
+   "quote": "18.737",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_112/um_1L_floor",
+   "as": "round:3"
+  },
+  {
+   "quote": "883.995",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_200/um_1L_floor",
+   "as": "round:3"
+  },
+  {
+   "quote": "884.0",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_200/um_1L_floor",
+   "as": "round:1"
+  },
+  {
+   "quote": "714.5",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_175/um_1L_floor",
+   "as": "round:1"
+  },
+  {
+   "quote": "3.50",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/public/dr_jo_112_zenodo_25149617/um_1L_floor",
+   "as": "round:2"
+  },
+  {
+   "quote": "3.500482",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/public/dr_jo_112_zenodo_25149617/um_1L_floor",
+   "as": "round:6"
+  },
+  {
+   "quote": "0.976766",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/public/qadmium_111_pr_333779/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "0.578",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/public/mmwth_113_pr_258111/um_1L_floor",
+   "as": "round:3"
+  },
+  {
+   "quote": "18.736690",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_112/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "37.244705",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_113/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "54.767576",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_114/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "71.630811",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_115/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "88.095411",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_116/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "104.460626",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_117/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "119.513831",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_118/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "150.015820",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_120/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "222.263101",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_125/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "287.376626",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_130/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "409.230192",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_140/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "506.511583",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_150/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "714.485863",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_175/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "883.994529",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/core/own/faces_200/um_1L",
+   "as": "exact"
+  },
+  {
+   "quote": "1.123096",
+   "file": "data/results/solid111_certificate.json",
+   "pointer": "/core/radius/um_1L_floor",
+   "as": "floor:6"
+  },
+  {
+   "quote": "5.35",
+   "file": "data/results/derived_values.json",
+   "pointer": "/ratio_112_faces_to_best_public_112",
+   "as": "exact"
+  },
+  {
+   "quote": "252.5",
+   "file": "data/results/derived_values.json",
+   "pointer": "/ratio_200_faces_to_best_public_112",
+   "as": "exact"
+  },
+  {
+   "quote": "0.375",
+   "file": "data/results/derived_values.json",
+   "pointer": "/solids/solid_112/largest_void_at_50_mm_cm3",
+   "as": "exact"
+  },
+  {
+   "quote": "17.373",
+   "file": "data/results/derived_values.json",
+   "pointer": "/solids/solid_200/largest_void_at_50_mm_cm3",
+   "as": "exact"
+  },
+  {
+   "quote": "39.3",
+   "file": "data/results/derived_values.json",
+   "pointer": "/smallest_centroid_to_face_plane_mm",
+   "as": "exact"
+  },
+  {
+   "quote": "183.6",
+   "file": "data/results/derived_values.json",
+   "pointer": "/widths_mm_of_the_fourteen/smallest",
+   "as": "exact"
+  },
+  {
+   "quote": "188.5",
+   "file": "data/results/derived_values.json",
+   "pointer": "/widths_mm_of_the_fourteen/largest",
+   "as": "exact"
+  },
+  {
+   "quote": "0.0093",
+   "file": "data/results/derived_values.json",
+   "pointer": "/shortest_edge_mm_of_the_fourteen",
+   "as": "exact"
+  },
+  {
+   "quote": "46 to 80",
+   "file": "data/results/derived_values.json",
+   "pointer": "/centre_tolerance_over_face_estimate",
+   "as": "range:0"
+  },
+  {
+   "quote": "110.91",
+   "file": "data/results/empirical_fit.json",
+   "pointer": "/refit_of_first_generation/zero_at_faces",
+   "as": "round:2"
+  },
+  {
+   "quote": "1984",
+   "file": "data/results/empirical_fit.json",
+   "pointer": "/refit_of_first_generation/amplitude_um",
+   "as": "round:0"
+  },
+  {
+   "quote": "2001.34",
+   "file": "data/results/empirical_fit.json",
+   "pointer": "/refit_of_released_112_to_118/amplitude_um",
+   "as": "exact"
+  },
+  {
+   "quote": "110.908",
+   "file": "data/results/empirical_fit.json",
+   "pointer": "/refit_of_released_112_to_118/zero_at_faces",
+   "as": "exact"
+  },
+  {
+   "quote": "2.08",
+   "file": "data/results/empirical_fit.json",
+   "pointer": "/largest_deviation_120_to_200_percent",
+   "as": "exact"
+  },
+  {
+   "quote": "0.4",
+   "file": "data/results/face_offset_estimate.json",
+   "pointer": "/solids/solid_112/all_faces_offset_um_at_one_litre",
+   "as": "round:1"
+  },
+  {
+   "quote": "2.5",
+   "file": "data/results/face_offset_estimate.json",
+   "pointer": "/solids/solid_118/all_faces_offset_um_at_one_litre",
+   "as": "round:1"
+  },
+  {
+   "quote": "8.9",
+   "file": "data/results/face_offset_estimate.json",
+   "pointer": "/solids/solid_150/all_faces_offset_um_at_one_litre",
+   "as": "round:1"
+  },
+  {
+   "quote": "11",
+   "file": "data/results/face_offset_estimate.json",
+   "pointer": "/solids/solid_175/all_faces_offset_um_at_one_litre",
+   "as": "round:0"
+  },
+  {
+   "quote": "11",
+   "file": "data/results/face_offset_estimate.json",
+   "pointer": "/solids/solid_200/all_faces_offset_um_at_one_litre",
+   "as": "round:0"
+  },
+  {
+   "quote": "0.024",
+   "file": "data/results/face_offset_estimate.json",
+   "pointer": "/solids/solid_111/all_faces_offset_um_at_one_litre",
+   "as": "round:3"
+  },
+  {
+   "quote": "715",
+   "file": "data/results/search_notes.json",
+   "pointer": "/endpoint_ablation/175/optimizer_um",
+   "as": "exact"
+  },
+  {
+   "quote": "875",
+   "file": "data/results/search_notes.json",
+   "pointer": "/endpoint_ablation/200/optimizer_um",
+   "as": "exact"
+  },
+  {
+   "quote": "470",
+   "file": "data/results/search_notes.json",
+   "pointer": "/endpoint_ablation/175/exact_um",
+   "as": "exact"
+  },
+  {
+   "quote": "297",
+   "file": "data/results/search_notes.json",
+   "pointer": "/endpoint_ablation/200/exact_um",
+   "as": "exact"
+  },
+  {
+   "quote": "58",
+   "file": "data/results/search_notes.json",
+   "pointer": "/endpoint_ablation/ignored_slack_above_um",
+   "as": "exact"
+  },
+  {
+   "quote": "106",
+   "file": "data/results/search_notes.json",
+   "pointer": "/face_matching/with_counterpart_in_public_111_face_solid",
+   "as": "exact"
+  },
+  {
+   "quote": "96",
+   "file": "data/results/search_notes.json",
+   "pointer": "/face_matching/with_counterpart_in_published_112_face_solid",
+   "as": "exact"
+  },
+  {
+   "quote": "111",
+   "file": "data/results/solid111_certificate.json",
+   "pointer": "/core/solid/F",
+   "as": "exact"
+  },
+  {
+   "quote": "327",
+   "file": "data/results/solid111_certificate.json",
+   "pointer": "/core/solid/E",
+   "as": "exact"
+  },
+  {
+   "quote": "218",
+   "file": "data/results/solid111_certificate.json",
+   "pointer": "/core/solid/V",
+   "as": "exact"
+  },
+  {
+   "quote": "38.8911",
+   "file": "data/solids/solid_112.json",
+   "pointer": "/mm_per_table_unit_at_one_litre",
+   "as": "round:4"
+  },
+  {
+   "quote": "108",
+   "file": "repro/receipts/dual_isa_receipts.json",
+   "pointer": "/lean/runs/0/theorem_count",
+   "as": "exact"
+  },
+  {
+   "quote": "417bd795cee09ca6",
+   "file": "data/results/frontier_certificate.json",
+   "pointer": "/canonical_digest",
+   "as": "prefix"
+  },
+  {
+   "quote": "c4ceb6ac30346fed",
+   "file": "data/results/solid111_certificate.json",
+   "pointer": "/canonical_digest",
+   "as": "prefix"
+  },
+  {
+   "quote": "ff3e91d8cb0b17cb",
+   "file": "data/results/public_solids_check.json",
+   "pointer": "/canonical_digest",
+   "as": "prefix"
+  },
+  {
+   "quote": "528db36bad6fb18a",
+   "file": "repro/receipts/dual_isa_receipts.json",
+   "pointer": "/lean/runs/0/audit_sha256",
+   "as": "prefix"
+  }
+ ],
+ "fixed_by_definition": {
+  "0.1": "1.001 - 1 in percent: the certified radius and the first tested point beyond the limit",
+  "0.999": "control position",
+  "1.001": "control position",
+  "0.95": "test factor",
+  "1.05": "test factor",
+  "1.25": "test factor",
+  "4.37.0": "Lean version"
+ }
+}

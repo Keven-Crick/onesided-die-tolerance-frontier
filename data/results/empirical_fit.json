@@ -1,0 +1,31 @@
+{
+ "status": "empirical fit, not a theorem; no lower bound on the number of faces follows from it",
+ "formula_um_at_one_litre": "1984 * (1 - 110.91 / F)",
+ "fitted_to": "first-generation solids with 112 to 118 faces, before any solid with 120 or more faces existed",
+ "refit_of_first_generation": {
+  "amplitude_um": 1984.47,
+  "zero_at_faces": 110.911
+ },
+ "refit_of_released_112_to_118": {
+  "amplitude_um": 2001.34,
+  "zero_at_faces": 110.908
+ },
+ "formula_over_certified_minus_1_percent": {
+  "112": 3.05,
+  "113": -1.48,
+  "114": -1.81,
+  "115": -1.49,
+  "116": -1.18,
+  "117": -1.14,
+  "118": -0.26,
+  "120": 0.18,
+  "125": 0.62,
+  "130": 1.38,
+  "140": 0.74,
+  "150": 2.08,
+  "175": 1.7,
+  "200": -0.03
+ },
+ "largest_deviation_120_to_200_percent": 2.08,
+ "caution": "the search for larger solids took its first target margins from this formula, so the agreement is not a blind prediction"
+}

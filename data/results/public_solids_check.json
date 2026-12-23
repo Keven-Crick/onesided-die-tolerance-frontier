@@ -1,0 +1,89 @@
+{
+ "verdict": "PASS",
+ "complete": true,
+ "isa": "x86_64",
+ "python": "3.12.3",
+ "priority": "see the paper for related work",
+ "core": {
+  "cornels_lab_112_pr_332227": {
+   "F": 112,
+   "E": 330,
+   "V": 220,
+   "census": [
+    1,
+    0,
+    1
+   ],
+   "um_1L_floor": "2763536899488453/1000000000000000",
+   "um_1L": "2.763536",
+   "planes_sha256": "4072bbd073872f175bfbe4fa2de727b49871e4b3543c481804a8d5a195a3601f"
+  },
+  "dr_jo_112_zenodo_25149617": {
+   "F": 112,
+   "E": 330,
+   "V": 220,
+   "census": [
+    1,
+    0,
+    1
+   ],
+   "um_1L_floor": "3500481778461767/1000000000000000",
+   "um_1L": "3.500481",
+   "planes_sha256": "9cf03e5f79f2f6717c1422ecde8c8a8d9da5e27591810d3b8ca196ad159698ce"
+  },
+  "mikkolaaks0_112_pr_286371": {
+   "F": 112,
+   "E": 330,
+   "V": 220,
+   "census": [
+    1,
+    0,
+    1
+   ],
+   "um_1L_floor": "695477254841829/250000000000000",
+   "um_1L": "2.781909",
+   "planes_sha256": "9688a882a467f95a73e581ad96fab1367967f112ed142f27d3326275864c880d"
+  },
+  "qadmium_111_pr_333779": {
+   "F": 111,
+   "E": 327,
+   "V": 218,
+   "census": [
+    1,
+    0,
+    1
+   ],
+   "um_1L_floor": "976766771419221/1000000000000000",
+   "um_1L": "0.976766",
+   "planes_sha256": "e4a1f03ce48543047b0a66ee3198af1d08252f25a3c3e9941301047c8d10f7fc"
+  },
+  "this_work_111": {
+   "F": 111,
+   "E": 327,
+   "V": 218,
+   "census": [
+    1,
+    0,
+    1
+   ],
+   "um_1L_floor": "1123096860871461/1000000000000000",
+   "um_1L": "1.123096",
+   "planes_sha256": "436071aa039b556d9de3ec2d84b2a182a50178dc0dbcf74909a0c743225cde9f"
+  },
+  "this_work_112_earlier": {
+   "F": 112,
+   "E": 330,
+   "V": 220,
+   "census": [
+    1,
+    0,
+    1
+   ],
+   "um_1L_floor": "2205289189800377/250000000000000",
+   "um_1L": "8.821156",
+   "planes_sha256": "2445153183c4b21157f97d5a3f6ce3eb0023b7aaadb436964617ffaf39942565"
+  }
+ },
+ "canonical_digest": "ff3e91d8cb0b17cbe2256f6fccb4a6badf92fae4e2cdcc0fe34cb73c6a8a6239",
+ "wall_s": 58.55
+}

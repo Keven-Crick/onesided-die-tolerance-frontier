@@ -1,0 +1,136 @@
+{
+ "published_112_face_solid_census_at_1.001_of_the_limit": [
+  1,
+  1,
+  2
+ ],
+ "solids": {
+  "solid_111": {
+   "conditions": 1308,
+   "shortest_edge_mm": 0.0575,
+   "greatest_width_mm": 187.5,
+   "centroid_to_nearest_face_plane_mm": 39.3,
+   "largest_void_at_50_mm_cm3": 0.022
+  },
+  "solid_112": {
+   "conditions": 1320,
+   "shortest_edge_mm": 0.2613,
+   "greatest_width_mm": 187.3,
+   "centroid_to_nearest_face_plane_mm": 39.3,
+   "largest_void_at_50_mm_cm3": 0.375
+  },
+  "solid_113": {
+   "conditions": 1332,
+   "shortest_edge_mm": 0.1636,
+   "greatest_width_mm": 188.5,
+   "centroid_to_nearest_face_plane_mm": 39.4,
+   "largest_void_at_50_mm_cm3": 0.744
+  },
+  "solid_114": {
+   "conditions": 1344,
+   "shortest_edge_mm": 0.0198,
+   "greatest_width_mm": 188.4,
+   "centroid_to_nearest_face_plane_mm": 39.4,
+   "largest_void_at_50_mm_cm3": 1.094
+  },
+  "solid_115": {
+   "conditions": 1356,
+   "shortest_edge_mm": 0.0109,
+   "greatest_width_mm": 188.2,
+   "centroid_to_nearest_face_plane_mm": 39.4,
+   "largest_void_at_50_mm_cm3": 1.431
+  },
+  "solid_116": {
+   "conditions": 1368,
+   "shortest_edge_mm": 0.1199,
+   "greatest_width_mm": 188.2,
+   "centroid_to_nearest_face_plane_mm": 39.4,
+   "largest_void_at_50_mm_cm3": 1.759
+  },
+  "solid_117": {
+   "conditions": 1380,
+   "shortest_edge_mm": 0.3517,
+   "greatest_width_mm": 188.1,
+   "centroid_to_nearest_face_plane_mm": 39.4,
+   "largest_void_at_50_mm_cm3": 2.085
+  },
+  "solid_118": {
+   "conditions": 1392,
+   "shortest_edge_mm": 0.215,
+   "greatest_width_mm": 186.5,
+   "centroid_to_nearest_face_plane_mm": 39.5,
+   "largest_void_at_50_mm_cm3": 2.385
+  },
+  "solid_120": {
+   "conditions": 1416,
+   "shortest_edge_mm": 0.2397,
+   "greatest_width_mm": 186.4,
+   "centroid_to_nearest_face_plane_mm": 39.4,
+   "largest_void_at_50_mm_cm3": 2.991
+  },
+  "solid_125": {
+   "conditions": 1476,
+   "shortest_edge_mm": 0.0234,
+   "greatest_width_mm": 186.3,
+   "centroid_to_nearest_face_plane_mm": 39.5,
+   "largest_void_at_50_mm_cm3": 4.426
+  },
+  "solid_130": {
+   "conditions": 1536,
+   "shortest_edge_mm": 0.0093,
+   "greatest_width_mm": 185.3,
+   "centroid_to_nearest_face_plane_mm": 39.6,
+   "largest_void_at_50_mm_cm3": 5.715
+  },
+  "solid_140": {
+   "conditions": 1656,
+   "shortest_edge_mm": 0.0478,
+   "greatest_width_mm": 185.2,
+   "centroid_to_nearest_face_plane_mm": 39.6,
+   "largest_void_at_50_mm_cm3": 8.118
+  },
+  "solid_150": {
+   "conditions": 1776,
+   "shortest_edge_mm": 0.0326,
+   "greatest_width_mm": 184.2,
+   "centroid_to_nearest_face_plane_mm": 39.6,
+   "largest_void_at_50_mm_cm3": 10.029
+  },
+  "solid_175": {
+   "conditions": 2076,
+   "shortest_edge_mm": 0.0467,
+   "greatest_width_mm": 184.5,
+   "centroid_to_nearest_face_plane_mm": 40.0,
+   "largest_void_at_50_mm_cm3": 14.088
+  },
+  "solid_200": {
+   "conditions": 2376,
+   "shortest_edge_mm": 0.029,
+   "greatest_width_mm": 183.6,
+   "centroid_to_nearest_face_plane_mm": 40.5,
+   "largest_void_at_50_mm_cm3": 17.373
+  }
+ },
+ "best_measured_public_tolerance_um_by_faces": {
+  "111": 0.976767,
+  "112": 3.500482,
+  "113": 0.577717,
+  "114": 0.088394,
+  "116": 0.121895,
+  "123": 0.113738,
+  "124": 0.153937
+ },
+ "centre_tolerance_over_face_estimate": {
+  "smallest": 46.4,
+  "largest": 80.0
+ },
+ "widths_mm_of_the_fourteen": {
+  "smallest": 183.6,
+  "largest": 188.5
+ },
+ "shortest_edge_mm_of_the_fourteen": 0.0093,
+ "smallest_centroid_to_face_plane_mm": 39.3,
+ "ratio_112_faces_to_best_public_112": 5.35,
+ "ratio_200_faces_to_best_public_112": 252.5,
+ "ratio_111_faces_to_public_111": 1.15
+}

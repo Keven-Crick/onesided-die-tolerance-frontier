@@ -1,0 +1,383 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=14pt,headsep=10pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks,
+  pdftitle={The One-Sided Die Tolerance Frontier},
+  pdfauthor={Keven Crick},
+  pdfsubject={Convex geometry, static equilibria, exact computation},
+  pdfkeywords={mono-monostatic polyhedron, static equilibrium, one-sided die, exact rational arithmetic, centre-of-mass tolerance, Lean 4}]{hyperref}
+\emergencystretch=3em
+\setlength{\parskip}{0pt}
+\raggedbottom
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\definecolor{restface}{HTML}{CFA465}
+\definecolor{topcorner}{HTML}{3D7298}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{The One-Sided Die Tolerance Frontier}}
+\fancyhead[R]{\footnotesize Version 1.0.0, December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\um}{\,\text{\textmu m}}
+\makeatletter\newcommand{\rowsfrom}[1]{\@@input #1 }\makeatother
+\DeclareMathOperator{\relint}{relint}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The One-Sided Die Tolerance Frontier\par}
+\vspace{5pt}
+{\large\bfseries Fourteen Exactly Certified Homogeneous Convex Polyhedra with 112 to 200 Faces,\\[1pt] One Stable Face and One Unstable Corner\par}
+\vspace{10pt}
+{\large Keven Crick\par}
+\vspace{3pt}
+{\small Independent Researcher \quad\textperiodcentered\quad \href{mailto:kevencrick@icloud.com}{kevencrick@icloud.com} \quad\textperiodcentered\quad ORCID \href{https://orcid.org/0009-0005-1705-5205}{0009-0005-1705-5205}\par}
+\vspace{3pt}
+{\small Version 1.0.0 \quad\textperiodcentered\quad December 23, 2026 \quad\textperiodcentered\quad License Apache-2.0\par}
+\vspace{2pt}
+{\small DOI: \nolinkurl{10.5281/zenodo.25552886} \quad\textperiodcentered\quad Concept DOI: \nolinkurl{10.5281/zenodo.25552885}\par}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+A convex solid of uniform density is mono-monostatic if it has exactly one stable and one unstable equilibrium. For a polyhedron this means one stable face, one unstable corner and no balancing edge: a die that always rolls to the same side. The known polyhedra with few faces are fragile. In the published solid with 112 faces, scaled to one litre, a shift of the centre of mass by little more than $3.50\um$ can create a second unstable corner. We ask how much robustness additional faces buy. We give fourteen explicit polyhedra with 112 to 200 faces, each defined by a table of integers, and certify in exact arithmetic that each is mono-monostatic and stays so for every centre of mass within a stated distance of the centroid. At one litre this centre tolerance is $18.737\um$ for 112 faces, $5.35$ times the largest value we measured among public solids with that many faces, and rises to $883.995\um$ for 200 faces. The certificates use integers and fractions only and were reproduced with identical digests on two processor architectures. A separate solid with 111 faces, which ties the smallest public face count, has its equilibria checked by the Lean 4 kernel. The tolerance concerns a displaced centre of mass in a body of perfect shape. It is not a machining tolerance: by a linear estimate, which is not certified, simultaneous errors of only $0.4\um$ (112 faces) to $11\um$ (200 faces) in the positions of the faces can already destroy the property. The solids are the best found, not proven optimal.
+\end{abstract}
+
+\section{Introduction}
+
+Put a convex solid on a table and let go. It rolls until it rests on a face from which it cannot tip. A solid with only one such face is called \emph{monostable}. Conway and Guy asked in 1966 how few faces a monostable polyhedron of uniform density can have~\cite{ConwayGuy1966}, and the solution published in 1969 gave one with 19~\cite{GoldbergGuy1969}. Reshetov later found one with 14~\cite{Reshetov2014}.
+
+This paper is about a stronger property. A monostable solid may still have many unstable equilibria, corners or points on which it could balance if placed perfectly. A solid with exactly one stable \emph{and} exactly one unstable equilibrium is called \emph{mono-monostatic}. V\'arkonyi and Domokos proved that such convex bodies exist~\cite{VarkonyiDomokos2006a}. L\'angi deduced the existence of mono-monostatic polyhedra by approximation~\cite{Langi2022}, and in September 2026 Schettini Gherardini gave an explicit one with 56\,946 faces~\cite{Gherardini2026}. Within about three months the public count fell to 112~\cite{DrJo112} and then to 111~\cite{LTS333779}.
+
+Solids with so few faces are extremely delicate. If the centre of mass of the published 112-face solid, scaled to a volume of one litre and thus to a length of about 19\,cm, moves by little more than $3.50\um$ in the worst direction, a second unstable corner appears. In most of our solids it is a second stable face that appears first: the die can then come to rest on another side. The natural question is therefore not only how few faces suffice, but how much robustness each additional face buys.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item Fourteen explicit mono-monostatic polyhedra with 112 to 200 faces, given as integer tables, with exact certificates of their equilibria and of a ball of admissible centres of mass (Theorem~\ref{thm:main}, Table~\ref{tab:frontier}). For all fourteen the certified radius is within $0.1$ percent of the true limit.
+\item One measurement of ten public solids with the same program (Table~\ref{tab:public}).
+\item An estimate of the accuracy with which the faces themselves have to be placed, with an exact test of the worst error pattern for each solid (Section~\ref{sec:faces}). It is 46 to 80 times smaller than the centre tolerance and is what limits a physical part.
+\item A 111-face solid whose equilibria are verified by the Lean 4 kernel (Section~\ref{sec:lean}). It ties the public face count and does not improve it.
+\item Plane tables, watertight meshes, an interactive viewer and a verifier that needs only the Python standard library.
+\end{enumerate}
+
+\section{Related work and explicit solids}\label{sec:related}
+
+\paragraph{Two different problems.} Table~\ref{tab:problems} separates the two problems that are easily confused. Every mono-monostatic polyhedron is monostable, so lower bounds for the second carry over to the first, but the solid with 14 faces is no answer to the question treated here: it has more than one unstable equilibrium.
+
+\begin{table}[ht]
+\centering\small
+\caption{Homogeneous convex polyhedra: two extremal problems. $S$, $H$ and $U$ count stable faces, saddle edges and unstable corners.}\label{tab:problems}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Property & Condition & Fewest faces known \\
+\midrule
+Monostable & $S=1$, any $U$ & 14~\cite{Reshetov2014} \\
+Mono-monostatic (this paper) & $(S,H,U)=(1,0,1)$ & 111 (\cite{LTS333779}, a public submission not yet reviewed) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Theory.} Equilibria of rigid bodies as critical points of a distance function, and the relation $S-H+U=2$, are treated in~\cite{VarkonyiDomokos2006b}. Domokos and L\'angi defined measures of robustness for equilibria of convex solids and studied how much material has to be removed to change their number~\cite{DomokosLangi2014}; our centre tolerance is a different and more elementary quantity. Balancing classes of polyhedra are studied in~\cite{Balancing2020}, symmetry groups of mono-monostatic bodies in~\cite{DomokosLangiVarkonyi2023}, and loaded dice, where the density is not uniform, in~\cite{DawsonFinbow1999,Almadi2023,Almadi2026}. For mass concentrated in the corners there is a mono-monostatic arrangement of 21 points~\cite{DomokosKovacs2023} and a lower bound of 8 corners for a single unstable equilibrium~\cite{Bozoki2022}. For homogeneous polyhedra with a single unstable equilibrium see~\cite{Bozoki2024,Mulji2026,Flassig2026,DrJo100}, and for further monostable polyhedra see~\cite{Regos2025}.
+
+\paragraph{Lower bounds.} Two recent preprints conclude that a homogeneous monostable polyhedron needs at least 14 faces~\cite{Jiang2026,Edgeley2026}. If they are right, the smallest face count of a homogeneous mono-monostatic polyhedron lies between 14 and 111. We prove no lower bound.
+
+\paragraph{Explicit solids and coverage of the search.} After the first explicit example~\cite{Gherardini2026}, solids with 123, 124, 116, 114, 113, 112 and 111 faces appeared in December 2026 on Zenodo~\cite{DrJo114,DrJo112} and as submissions to the Left to Solve problem collection~\cite{LTS221417,LTS222345,LTS224987,LTS247861,LTS258111,LTS286371,LTS332227,LTS333779}. Some were optimized for robustness by other measures: resistance to density errors~\cite{LTS286371} or to affine distortion~\cite{LTS332227}. We searched Crossref, arXiv, Zenodo, GitHub and the problem's page on 22 and 23 December 2026. Two submissions also give constructions that turn a 112-face solid into solids with any larger number of faces, one of them while preserving its resistance to affine distortion~\cite{LTS296967,LTS332227}. In that literature we found no tabulation of centre tolerance against face count. A dated search cannot exclude work that is unindexed or appeared later.
+
+\section{Equilibria as sign conditions}\label{sec:theory}
+
+Let $P=\{x\in\R^3: a_i\cdot x\le d_i,\ i=1,\dots,F\}$ be a bounded polyhedron with interior, in which every plane supports a face and exactly three faces meet at every corner (a \emph{simple} polyhedron). Then it has $E=3F-6$ edges and $V=2F-4$ corners. Let $c$ be a point in the interior, the centre of mass. A boundary point $p$ is an \emph{equilibrium} for $c$ if the plane through $p$ perpendicular to $p-c$ supports $P$, that is, if $p-c$ lies in the normal cone
+\[N(p)=\{n: n\cdot(y-p)\le 0\ \text{for all } y\in P\}.\]
+Resting on that plane, the body has its centre of mass directly above $p$. The equilibrium is \emph{nondegenerate} if $p-c\in\relint N(p)$. It is stable on a face, a saddle on an edge and unstable at a corner.
+
+For an edge $e=uv$ and a face $f$ containing it, let $t_{e,f}$ be the vector in the plane of $f$ that is perpendicular to $e$ and points into $f$. If the boundary of $f$ runs from $u$ to $v$ counterclockwise as seen from outside, $t_{e,f}=a_f\times(v-u)$. Define two kinds of affine functions of the centre,
+\begin{equation}\label{eq:conditions}
+\varepsilon_{e,u}(x)=(v-u)\cdot(x-u),\qquad \varphi_{e,f}(x)=t_{e,f}\cdot(x-u).
+\end{equation}
+Every edge has two of each, so a simple polyhedron has $4E=12F-24$ conditions.
+
+\begin{lemma}\label{lem:cells}
+Let $c$ be an interior point of $P$.
+\begin{enumerate}[label=(\alph*)]
+\item A face $f$ carries a nondegenerate equilibrium if and only if $\varphi_{e,f}(c)>0$ for every edge $e$ of $f$.
+\item An edge $e=uv$ between the faces $f$ and $g$ carries a nondegenerate equilibrium if and only if $\varepsilon_{e,u}(c)$, $\varepsilon_{e,v}(c)$, $\varphi_{e,f}(c)$ and $\varphi_{e,g}(c)$ are positive.
+\item A corner $u$ is a nondegenerate equilibrium if and only if $\varepsilon_{e,u}(c)>0$ for every edge $e$ at $u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) On the relative interior of $f$ the normal cone is the ray spanned by $a_f$. So the only candidate is the orthogonal projection $p$ of $c$ to the plane of $f$, and $p-c$ is a positive multiple of $a_f$ because $c$ is interior. It remains to require $p\in\relint f$, that is, $\varphi_{e,f}(p)>0$ for all edges of $f$. Since $t_{e,f}\perp a_f$, $\varphi_{e,f}(p)=\varphi_{e,f}(c)$.
+
+(b) For $p\in\relint e$ the cone $N(p)$ is spanned by $a_f$ and $a_g$ and is perpendicular to $e$, so $p$ is the projection of $c$ to the line of $e$. It lies strictly between $u$ and $v$ if and only if both functions $\varepsilon$ are positive at $c$. In the plane perpendicular to $e$ the cone $N(p)$ is the polar of the cone spanned by $t_{e,f}$ and $t_{e,g}$. Hence $p-c\in\relint N(p)$ if and only if $(p-c)\cdot t<0$ for $t=t_{e,f}$ and $t=t_{e,g}$. Since $t\perp p-u$, we have $(p-c)\cdot t=-(c-u)\cdot t=-\varphi(c)$.
+
+(c) $N(u)$ is the polar of the cone spanned by the edge directions $v-u$ at $u$. So $u-c$ is in its interior if and only if $(u-c)\cdot(v-u)<0$ for all of them, which is $\varepsilon_{e,u}(c)>0$.
+\end{proof}
+
+So each face, edge and corner (each \emph{cell}) has a list of conditions, and it carries an equilibrium exactly when all of them are positive. We call $(S,H,U)$, the numbers of faces, edges and corners with an equilibrium, the \emph{census}. If no condition that decides a cell vanishes, then $S-H+U=2$ by the Poincar\'e--Hopf theorem~\cite{VarkonyiDomokos2006b}. The programs use this only as a check.
+
+\begin{definition}
+Divide every function in~\eqref{eq:conditions} by the length of its gradient, so that $|L(c)|$ is the distance from $c$ to the plane $L=0$. The \emph{margin} $\mu(z)$ of a cell $z$ with conditions $L_1,\dots,L_k$ is $\lvert\min_j L_j(c)\rvert$. The \emph{centre radius} is $\rho=\min_z\mu(z)$ over all cells.
+\end{definition}
+
+\begin{theorem}\label{thm:ball}
+Suppose $\rho>0$ and $\rho$ is smaller than the distance from $c$ to every face plane. Then for every $c'$ with $|c'-c|<\rho$ the same cells carry equilibria as for $c$, all of them nondegenerate, and all other cells carry none.
+\end{theorem}
+
+\begin{proof}
+The second assumption keeps $c'$ in the interior, so Lemma~\ref{lem:cells} applies. A normalized affine function changes by less than $\rho$ between $c$ and $c'$. If $z$ carries an equilibrium at $c$, all its conditions are at least $\mu(z)\ge\rho$ there and stay positive. If not, its smallest condition is at most $-\rho$ and stays negative, so the cell carries no equilibrium at $c'$, not even a degenerate one, since that would require all conditions to be nonnegative.
+\end{proof}
+
+At a point at distance $\rho$ some cell sits exactly at its limit. Whether the census really changes beyond it has to be checked, and we do so for each solid. A stricter radius also requires every function $\varepsilon$ to keep its sign, whether or not it decides a cell. The program computes both. For all solids in this paper they agree.
+
+\begin{proposition}[Scaling and missing material]\label{prop:void}
+(a) Scaling $P$ by $\lambda$ multiplies $\rho$ by $\lambda$, so $\rho/\operatorname{vol}(P)^{1/3}$ is scale-free. (b) If a homogeneous body contains a hidden void that takes up the fraction $\phi$ of its volume and has its centroid at distance $r$ from the centroid $G$ of $P$, the centre of mass moves by $\phi r/(1-\phi)$. The census is unaffected if $\phi<\rho/(r+\rho)$.
+\end{proposition}
+\begin{proof}
+(a) is clear from the definition. (b) Let $q$ be the centroid of the void. The centre of mass $c'$ satisfies $(1-\phi)c'+\phi q=G$, hence $c'-G=-\phi(q-G)/(1-\phi)$. Its length is less than $\rho$ if and only if $\phi r<(1-\phi)\rho$.
+\end{proof}
+
+We report $\rho$ for a volume of one litre and call it the \emph{centre tolerance}. For a void at $r=50$\,mm, Proposition~\ref{prop:void} allows $0.375$\,cm$^3$ of missing material in our 112-face solid and $17.373$\,cm$^3$ in the 200-face solid.
+
+\section{Exact certification}\label{sec:method}
+
+Each solid is given by integers $(a_i,d_i)$. The certifier uses Python integers and fractions. No decision involves floating point.
+
+\begin{enumerate}
+\item \textbf{Hull.} For every pair of planes the common line is clipped by all others with exact comparisons. This finds all edges and corners. The program rejects unbounded sets, repeated and redundant planes, and any corner on more than three planes. It then verifies that each corner lies strictly inside all other half-spaces, that every face boundary is one closed strictly convex cycle, and that $V-E+F=2$.
+\item \textbf{Centroid.} Volume and centroid are computed as fractions in two ways: by tetrahedra from the origin over a fan triangulation of each face, and by pyramids over face barycentres. The results have to be identical.
+\item \textbf{Census.} All $4E$ conditions are evaluated at the centroid. For each, $\lfloor 10^{30}|L(G)|\rfloor$ is computed with integer square roots. A vanishing condition is an error. A second routine that does not use Lemma~\ref{lem:cells} decides every cell by comparing it with \emph{all} other planes (for faces) and all other corners (for edges and corners). Both censuses have to agree.
+\item \textbf{Radius.} The largest integer $n$ with $n\,10^{-20}\operatorname{vol}(P)^{1/3}\le 10^{-30}\lfloor10^{30}\rho\rfloor$ is found by comparing cubes of integers. Since one litre is a cube of side $10^5\um$, $n/10^{15}$ micrometres is a certified lower bound for the centre tolerance. Printed values are rounded down.
+\end{enumerate}
+
+\paragraph{Controls.} For every solid the program moves the centre from the centroid straight towards the nearest limit. At $0.999$ of the way the census must be unchanged; exactly on the limit the program must refuse to decide; at $1.001$ of the way the census must change. It also moves single face planes by $1/2000$ of their distance from the origin until one of these changes breaks the census. Table~\ref{tab:controls} lists the remaining controls.
+
+\begin{table}[ht]
+\centering\small
+\caption{Controls of the exact programs. All behaved as required on both architectures.}\label{tab:controls}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+Input & Required result \\
+\midrule
+Cube & census $(6,12,8)$ \\
+Published 112-face solid~\cite{DrJo112} & census $(1,0,1)$; tolerance within $10^{-6}\um$ of its known value $3.500482\um$ \\
+Centre at $0.999$ of the nearest limit & census $(1,0,1)$ \\
+Centre exactly on the nearest limit & rejected: unresolved condition \\
+Centre at $1.001$ of the nearest limit & census differs from $(1,0,1)$ \\
+One face plane moved by $1/2000$ of its distance & census differs from $(1,0,1)$ \\
+One facet listed twice, scaled by 3 & rejected: duplicate plane \\
+Cube with a plane through one corner & rejected: non-simple contact \\
+Cube with a plane beyond one corner & rejected: redundant plane \\
+Cube without one face & rejected: unbounded \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{What the certificates rest on.} The proof is a computation, so it is as reliable as the program and the Python interpreter. Identical digests on x86\_64 and aarch64 exclude platform-dependent arithmetic, not a logical error common to both runs. The two integrations, the two census routines and the controls address that risk. For the 111-face solid the census was also proved in Lean (Section~\ref{sec:lean}).
+
+\section{Results}\label{sec:results}
+
+\begin{figure}[t]
+\centering
+\input{gen_solids}
+\caption{Four of the solids at rest. Upper row: seen from the side. Lower row: seen from below, with the only stable face coloured. The dot is the only corner on which the solid can balance. All are drawn at the same volume.}\label{fig:solids}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+For each $F$ in Table~\ref{tab:frontier}, the integer table \textup{\code{data/solids/solid_F.json}} defines a simple convex polyhedron with exactly $F$ faces. With uniform density it has exactly one stable face, one unstable corner and no saddle edge. The same holds for every centre of mass within the tabulated centre tolerance of the centroid, at a volume of one litre.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:cells}, Theorem~\ref{thm:ball} and the exact computation of Section~\ref{sec:method}. The assumption on face planes holds because the centroid is at least $39.3$\,mm from every face plane in all cases, while no tolerance reaches $1$\,mm.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\caption{The fourteen solids. Centre tolerances are exact lower bounds at one litre, rounded down. ``Fit'' is the deviation of formula~\eqref{eq:fit} from the certified value. ``Faces'' is the linear estimate of Section~\ref{sec:faces}: how far all face planes may be displaced at once, in the worst combination. It is not certified. The last column is the census just beyond the nearest limit.}\label{tab:frontier}
+\begin{tabular}{@{}rrrrrrrc@{}}
+\toprule
+& & & & Centre & Fit & Faces & Census \\
+Faces & Edges & Corners & Conditions & tolerance (\textmu m) & (\%) & (\textmu m, est.) & beyond \\
+\midrule
+\rowsfrom{gen_frontier}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Public solids measured with the same program at one litre. All have census $(1,0,1)$. Most were built to reduce the number of faces or for another kind of robustness, so a small value is not a fault.}\label{tab:public}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+& & & Centre & \\
+Faces & Edges & Corners & tolerance (\textmu m) & Source \\
+\midrule
+\rowsfrom{gen_public}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{gen_curves}
+\begin{tikzpicture}
+\begin{axis}[width=0.88\textwidth,height=7.2cm,ymode=log,xmin=108,xmax=203,ymin=0.02,ymax=2200,
+ xlabel={Number of faces},ylabel={Micrometres at one litre},
+ xtick={111,120,130,140,150,175,200},log ticks with fixed point,ytick={0.1,1,10,100,1000},
+ grid=major,grid style={black!12},legend style={at={(0.985,0.30)},anchor=east,font=\footnotesize,draw=black!30,cells={anchor=west}},
+ tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[black!45,densely dotted,thick,domain=111:200,samples=180]{1984*(1-110.91/x)};
+\addlegendentry{$1984\,(1-110.91/F)$, empirical}
+\addplot[black,mark=*,mark size=1.7pt,only marks] coordinates {\ptsCentre};
+\addlegendentry{Centre tolerance, certified}
+\addplot[topcorner,mark=o,mark size=1.7pt,dashed,mark options={solid}] coordinates {\ptsOffset};
+\addlegendentry{All faces displaced, estimate}
+\addplot[restface!80!black,mark=x,mark size=3pt,only marks,thick] coordinates {\ptsPublic};
+\addlegendentry{Centre tolerance of public solids}
+\end{axis}
+\end{tikzpicture}
+\caption{Centre tolerance and estimated face accuracy against the number of faces.}\label{fig:frontier}
+\end{figure}
+
+\paragraph{Comparison.} Among the four public solids with 111 or 112 faces that we measured, the largest centre tolerance is that of the solid by Dr.Jo~\cite{DrJo112}. At the same face count our solid has $5.35$ times that tolerance. The solid with 200 faces has $252.5$ times as much, but that is a comparison across different face counts: it shows what 88 more faces buy, not a better design at equal complexity. The public solids with 113 to 124 faces that we measured have at most $0.578\um$.
+
+\paragraph{How sharp the bounds are.} For each of the fourteen solids the control at $1.001$ of the way to the nearest limit changes the census. The radius of the largest ball around the centroid on which the census is constant therefore exceeds the certified bound by at most $0.1$ percent, apart from the rounding at $10^{-20}$ of the length unit. Up to 130 faces, the change is that a neighbouring face becomes stable, sometimes together with a second unstable corner. From 140 faces on, four stable faces appear at once or nearly so, which is what one expects when many conditions are optimized to be equal.
+
+
+\paragraph{Shape.} At one litre the solids are between $183.6$ and $188.5$\,mm across. All share one layout (Figure~\ref{fig:solids}): a large flat face on which the solid rests, and long narrow faces wound around the body, over which it rolls in many small steps.
+
+\section{An empirical regularity}\label{sec:fit}
+
+The first seven solids we found, with 112 to 118 faces, had centre tolerances close to
+\begin{equation}\label{eq:fit}
+T(F)=1984\um\,\Bigl(1-\frac{110.91}{F}\Bigr).
+\end{equation}
+This is a least-squares fit in $1/F$ to those seven values. The solids with 120 to 200 faces were found later, and the formula agrees with their certified values to within $2.08$ percent (Table~\ref{tab:frontier}). Refitting to the released solids with 112 to 118 faces, some of which improved in the meantime, gives an amplitude of $2001.34\um$ and a zero at $110.908$ faces.
+
+Three cautions apply. First, equation~\eqref{eq:fit} is \emph{empirical and not proven}. Second, the agreement is not a blind prediction, because the search for larger solids took its first target margins from the formula and then tried to exceed them. Third, the zero near $110.91$ suggests that solids of \emph{this layout} need at least 111 faces, but it is no lower bound. A different layout might need fewer.
+
+\section{What limits a physical part: the faces}\label{sec:faces}
+
+The centre tolerance assumes a perfect shape. In a manufactured body the faces are displaced too. This moves the edges, the corners and the centroid all at once, and it matters far more.
+
+\begin{proposition}\label{prop:offset}
+Let face $k$ of a homogeneous simple polyhedron move outward by $\delta_k$ parallel to itself. Let $n_k$ be the unit normals, $A_k$ and $g_k$ the area and centroid of face $k$, and $G$ and $\operatorname{vol}$ the centroid and volume of the solid. To first order in $\delta$:
+\begin{enumerate}[label=(\alph*)]
+\item the directions of all edges and of all vectors $t_{e,f}$ are unchanged;
+\item the corner on the faces $i,j,k$ moves by the solution $w$ of $n_i\cdot w=\delta_i$, $n_j\cdot w=\delta_j$, $n_k\cdot w=\delta_k$;
+\item the centroid moves by $\sum_k \delta_k\,(A_k/\operatorname{vol})\,(g_k-G)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) holds because normals do not change and, for small $\delta$, the combinatorial type of a simple polyhedron does not either. (b) restates that the corner stays on its three planes. (c) Displacing face $k$ adds a slab of volume $\delta_kA_k+O(\delta^2)$ and first moment $\delta_kA_kg_k+O(\delta^2)$. Differentiating the quotient of moment and volume gives the claim.
+\end{proof}
+
+A normalized condition $L(x)=\tau\cdot(x-u)$ with fixed direction $\tau$ thus changes by $\sum_k\delta_k\,\ell_k$, where $\ell_k=\tau\cdot(\partial G/\partial\delta_k-\partial u/\partial\delta_k)$. If all $|\delta_k|\le\delta$, the change is at most $\delta\sum_k|\ell_k|$, and suitable signs attain this. In the linear model a condition that has to stay positive therefore survives up to $\delta=L(G)/\sum_k|\ell_k|$. A cell without an equilibrium stays without one as long as any one of its negative conditions stays negative. The smallest value over all cells is the column ``Faces'' in Table~\ref{tab:frontier}.
+
+This number is a \emph{first-order floating-point estimate, not a certificate}. It ignores second-order terms and tilted faces, and it presumes that no edge vanishes. It is supported by three observations. The optimizer used in the search, a separate program that differentiates numerically, gives the same values to within $0.1$ percent. For each solid we applied the estimated worst sign pattern with exact rational offsets and computed the exact census: at $0.95$ times the estimate all fourteen solids are still mono-monostatic, and at $1.05$ times thirteen are not. The exception is the solid with 200 faces, where other negative conditions protect the limiting cell; it fails at $1.25$ times the estimate. These are tests of one pattern per solid, not proofs for all patterns.
+
+The consequence is plain. At one litre, all faces have to be placed to within about $0.4\um$ for 112 faces, $2.5\um$ for 118, $8.9\um$ for 150 and $11\um$ for 175 and 200. That is 46 to 80 times less than the centre tolerance, and the gain levels off beyond 175 faces. \emph{Face accuracy, not the position of the centre of mass, limits a physical part.} Both quantities grow in proportion to the length of the body. The worst case assumes that hundreds of errors conspire. Random errors would be more forgiving, but we make no quantitative claim about them. Some edges are also very short, down to $0.0093$\,mm at one litre for the solid with 130 faces, so a real part will not reproduce the exact combinatorial type.
+
+\section{A solid with 111 faces and its Lean proof}\label{sec:lean}
+
+The package also contains a solid with 111 faces, 327 edges and 218 corners. Its census is $(1,0,1)$ and its centre tolerance at one litre is $1.123096\um$. The estimated face accuracy is only $0.024\um$.
+
+This solid \emph{ties} the public face count and does not improve it. The submission by qadmium~\cite{LTS333779} was opened about eleven hours earlier. After alignment, 106 of our 111 faces have a counterpart in that solid, whose centre tolerance is $0.976766\um$, and 96 have one in the published 112-face solid~\cite{DrJo112}. The two searches were run separately, but they shared this ancestor and ended at almost the same shape.
+
+For this solid the census is formalized in Lean 4.37.0~\cite{Lean4}, using only the core library. The theorem \code{s111_exact_equilibrium_census} states that at the centroid face 0 is stable, corner 58 is unstable, no edge is a saddle, and no other face or corner is an equilibrium. The theorem \code{s111_census_1_0_1_in_sharp_ball} states the same for every centre within
+\[\frac{28877982828848554993227494}{10^{30}}\]
+of the centroid, in the length unit of the plane table. The development has 108 public theorems. They depend on no axioms other than \code{propext}, \code{Classical.choice} and \code{Quot.sound}, and were replayed with \texttt{leanchecker -{}-fresh} on both architectures with identical axiom audits.
+
+Two steps are not formalized. The centroid is \emph{defined} as the weighted mean of the 432 tetrahedra of the fan decomposition; that they fill the solid exactly is classical but not proved in Lean. The conversion of the radius to one litre needs a cube root and is done by the exact Python program. The fourteen solids of Table~\ref{tab:frontier} rest on the Python certificates alone in this release.
+
+\section{How the solids were found}\label{sec:search}
+
+The search is not part of the proof. It works in floating point with the planes as variables. It keeps a common lower limit on all conditions and drives the distance between the centre used in them and the true centroid to zero, then maximizes the smallest condition about the centroid. Moves add or drop planes, or exchange groups of neighbouring faces between solids, followed by complete re-optimization. Results are accepted by simulated annealing. The best solid of each size is rounded to integers and certified.
+
+\paragraph{Ancestry.} The starting solids contain parts descended from the published 112-face solid by Dr.Jo~\cite{DrJo112}. The solids presented here should be seen as descendants of that work and not as independent discoveries of the layout. No solid from a Left to Solve submission was used in the search.
+
+\paragraph{An ablation: conditions that do not seem to matter.} An early version of the optimizer ignored conditions $\varepsilon$ on edge ends with more than $58\um$ of slack. At 175 and 200 faces it reported tolerances of 715 and $875\um$, but the exact values of the resulting solids were 470 and $297\um$. The ignored conditions had become the binding ones. With all of them included, optimizer and certificate agree at $714.5$ and $884.0\um$. Without exact certification the error would have gone unnoticed.
+
+\section{Scope and limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Centre of mass only.} The certified tolerance concerns a displaced centre of mass at fixed shape. It is not a machining tolerance. The accuracy needed for the faces is far smaller and only estimated (Section~\ref{sec:faces}).
+\item \textbf{Best found, not optimal.} We do not claim that any tolerance is the largest possible for its face count, nor that 111 is the smallest possible number of faces. Search runs that find nothing prove nothing.
+\item \textbf{Empirical formula.} Equation~\eqref{eq:fit} is a fit.
+\item \textbf{Shared ancestry.} The solids descend in part from the published 112-face solid~\cite{DrJo112}.
+\item \textbf{Mono-monostatic, not monostable.} Results for monostable polyhedra, such as the solid with 14 faces~\cite{Reshetov2014}, belong to a different problem.
+\item \textbf{Public solids not measured.} The certifier handles only polyhedra with three faces at every corner. Two public solids have corners with more faces and are therefore missing from Table~\ref{tab:public}: one with 112 faces and 164 corners~\cite{LTS296967} and one with 111 faces and 179 corners~\cite{LTS329611}. They may have larger centre tolerances than the solids listed. Nor did we measure the families with more faces that can be derived from public solids by the constructions in~\cite{LTS296967,LTS332227}.
+\item \textbf{Other measures.} Public solids tuned for density errors or affine distortion may be better than ours in those measures. We did not compare them.
+\item \textbf{Statics only.} Friction, rolling dynamics and impact are not modelled.
+\end{itemize}
+
+\section{Data, code and reproduction}\label{sec:repro}
+
+The archive contains, for all fifteen solids, the integer planes as JSON and text and closed triangle meshes in ASCII and binary STL format, in millimetres at one litre. The meshes are rounded and carry no proof. \code{repro/verify_all.py} needs only the Python standard library. It checks all file hashes, recomputes hull, centroid, census and centre tolerance of every solid from the integers, compares the meshes with them, recomputes the estimates of Section~\ref{sec:faces}, checks each decimal number in this paper against the data file it comes from, and confirms that deliberately damaged copies of the package are rejected. The full certificates, including all controls, are produced by
+\begin{quote}\small\ttfamily
+python3 -I -B src/frontier\_certifier.py \textbackslash\\
+\hspace*{1.5em}solids=data/inputs/frontier\_solids.json out=result.json
+\end{quote}
+and by the two companion programs in \code{src/}. Table~\ref{tab:digests} gives the digests to expect. The viewer \code{viz/index.html} is one file that works offline. It shows the fourteen solids, lets them roll to rest from any position, and offers the plane tables and meshes for download.
+
+\begin{table}[ht]
+\centering\small
+\caption{Canonical digests, identical on x86\_64 and aarch64 (first 16 hexadecimal digits).}\label{tab:digests}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Program & Content & Digest \\
+\midrule
+\code{frontier_certifier.py} & 14 solids, 10 public solids, controls & \code{417bd795cee09ca6} \\
+\code{solid111_certifier.py} & 111-face solid, controls & \code{c4ceb6ac30346fed} \\
+\code{public_solids_certifier.py} & 111 and 112 faces, separate program & \code{ff3e91d8cb0b17cb} \\
+Lean development & output of the axiom audit & \code{528db36bad6fb18a} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Acknowledgements.} This work builds on the published solids of Dr.Jo and on the open submissions to Left to Solve, whose authors made their exact data available. The search and verification software was developed with AI coding tools; the author is responsible for the content.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\section{Plane table of the 112-face solid}\label{app:planes}
+
+Each row $i$, $a$, $b$, $c$ stands for the half-space $ax+by+cz\le 10^{13}$. The solid is the intersection of all 112. (The data files hold the same planes with common factors removed.) Face 0 is the stable face. The unstable corner lies on faces 8, 25 and 50. One table unit corresponds to $38.8911$\,mm at one litre. The other tables are in \code{data/solids/}.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r@{\hspace{6pt}}rrr@{\hspace{16pt}}r@{\hspace{6pt}}rrr@{}}
+\toprule
+$i$ & $a$ & $b$ & $c$ & $i$ & $a$ & $b$ & $c$ \\
+\midrule
+\rowsfrom{gen_planes112}
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

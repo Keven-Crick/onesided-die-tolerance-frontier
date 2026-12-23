@@ -1,0 +1,27 @@
+{
+ "status": "records of the floating-point search and of face-by-face comparisons; background information, not certified",
+ "first_generation_tolerances_um": {
+  "112": 18.73669012100427,
+  "113": 37.24370658736273,
+  "114": 54.72300927464348,
+  "115": 69.68515262830684,
+  "116": 86.8538857557737,
+  "117": 103.13304246487517,
+  "118": 119.51383102694899
+ },
+ "endpoint_ablation": {
+  "description": "exact centre tolerance of optimized solids when the optimizer ignored edge-end conditions with more than 58 um of slack, compared with the value the optimizer itself reported",
+  "ignored_slack_above_um": 58,
+  "175": {"optimizer_um": 715, "exact_um": 470},
+  "200": {"optimizer_um": 875, "exact_um": 297}
+ },
+ "face_matching": {
+  "description": "faces of the 111-face solid that have a counterpart in another solid after alignment and one-to-one matching",
+  "faces": 111,
+  "with_counterpart_in_public_111_face_solid": 106,
+  "with_counterpart_in_published_112_face_solid": 96
+ },
+ "runs_that_found_111_faces": 4,
+ "their_centre_tolerances_um": [0.2902, 0.3625, 0.5696, 1.1231],
+ "optimizer_face_offset_um": {"112": 0.4041, "113": 0.7946, "114": 1.1756, "115": 1.4987, "116": 1.8404, "117": 2.1859, "118": 2.4734, "120": 3.1005, "125": 4.2638, "130": 5.5232, "140": 7.4086, "150": 8.9408, "175": 11.0855, "200": 11.0461}
+}
